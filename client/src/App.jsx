@@ -35,19 +35,10 @@ import {
   TrendingUp
 } from "lucide-react";
 import "./App.css";
+import { API_URL, PAGE_SIZE, DATASET_PAGE_SIZE, EXPECTED_TYPES } from "./constants";
+import MetricCard from "./components/common/MetricCard";
 import "./styles/issue-tables.css";
 import IssueRowsTable from "./components/issues/IssueRowsTable";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-const PAGE_SIZE = 10;
-const DATASET_PAGE_SIZE = 10;
-
-const EXPECTED_TYPES = [
-  "numeric",
-  "categorical",
-  "boolean",
-  "date"
-];
 
 function App() {
   const [token, setToken] = useState(
@@ -3928,19 +3919,5 @@ async function validateSchema(column) {
 // --------------------------------------------------
 // METRIC CARD
 // --------------------------------------------------
-
-function MetricCard({ title, value, note, icon }) {
-  return (
-    <div className="metric-card">
-      <div className="metric-top">
-        <span>{title}</span>
-        <div className="metric-icon">{icon}</div>
-      </div>
-
-      <strong className="metric-value">{value}</strong>
-      <span className="metric-note">{note}</span>
-    </div>
-  );
-}
 
 export default App;
