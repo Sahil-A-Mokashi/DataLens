@@ -25,7 +25,14 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  BarChart3
+  BarChart3,
+  Sun,
+  Moon,
+  FileBarChart,
+  Mail,
+  BookOpen,
+  Lightbulb,
+  TrendingUp
 } from "lucide-react";
 import "./App.css";
 
@@ -178,6 +185,21 @@ function App() {
   const [schemaMismatchPages, setSchemaMismatchPages] = useState({});
 
   const [currentPage, setCurrentPage] = useState("dashboard");
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem("datalens_theme") === "dark"
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? "dark" : "light";
+    localStorage.setItem("datalens_theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
+
+  function navigateToSection(sectionId) {
+    setCurrentPage("dashboard");
+    window.setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({
+      behavior: "smooth", block: "start"
+    }), 50);
+  }
 
   const cleaningPanelRef = useRef(null);
 
@@ -1439,43 +1461,18 @@ async function validateSchema(column) {
 
         <div className="workspace-label">WORKSPACE</div>
 
-        <nav className="navigation">
-          <a className="nav-item active" href="#dashboard">
-            <LayoutDashboard size={18} />
-            Dashboard
-          </a>
-
-          <a className="nav-item" href="#datasets">
-            <Database size={18} />
-            Datasets
-          </a>
-
-          <a className="nav-item" href="#quality">
-            <ShieldCheck size={18} />
-            Quality checks
-          </a>
-
-          <a className="nav-item" href="#reports">
-            <FileCheck2 size={18} />
-            Reports
-          </a>
-
-          <a className="nav-item" href="#open-data">
-            <Database size={18} />
-            Open Data Explorer
-          </a>
+        <nav className="navigation" aria-label="Main navigation">
+          <button type="button" className={`nav-item ${currentPage === "dashboard" ? "active" : ""}`} onClick={() => setCurrentPage("dashboard")}><LayoutDashboard size={18} /> Dashboard</button>
+          <button type="button" className="nav-item" onClick={() => navigateToSection("datasets")}><Database size={18} /> Datasets</button>
+          <button type="button" className="nav-item" onClick={() => navigateToSection("quality")}><ShieldCheck size={18} /> Quality checks</button>
+          <button type="button" className={`nav-item ${currentPage === "reports" ? "active" : ""}`} onClick={() => setCurrentPage("reports")}><FileCheck2 size={18} /> Reports</button>
+          <button type="button" className={`nav-item ${currentPage === "open-data" ? "active" : ""}`} onClick={() => setCurrentPage("open-data")}><Database size={18} /> Open Data Explorer</button>
         </nav>
 
         <div className="sidebar-bottom">
-          <a className="nav-item" href="#settings">
-            <Settings size={18} />
-            Settings
-          </a>
+          <button type="button" className={`nav-item ${currentPage === "settings" ? "active" : ""}`} onClick={() => setCurrentPage("settings")}><Settings size={18} /> Settings</button>
 
-          <a className="nav-item" href="#help">
-            <CircleHelp size={18} />
-            Help & support
-          </a>
+          <button type="button" className={`nav-item ${currentPage === "help" ? "active" : ""}`} onClick={() => setCurrentPage("help")}><CircleHelp size={18} /> Help & support</button>
 
           <div className="profile">
             <div className="avatar">
@@ -1506,6 +1503,10 @@ async function validateSchema(column) {
           </div>
 
           <div className="topbar-right">
+            <button type="button" className="theme-toggle" onClick={() => setDarkMode(value => !value)} aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`} title={`Switch to ${darkMode ? "light" : "dark"} mode`}>
+              {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+              <span>{darkMode ? "Light" : "Dark"}</span>
+            </button>
             <span className="system-status">
               <span className="status-dot" />
               API connected
@@ -1517,6 +1518,8 @@ async function validateSchema(column) {
           </div>
         </header>
 
+        {currentPage === "dashboard" && (
+          <>
         {/* PAGE HEADING */}
 
         <section className="page-heading">
@@ -2013,6 +2016,28 @@ async function validateSchema(column) {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="dashboard-insights">
+          <div className="panel quality-trends-panel">
+            <div className="panel-heading"><div><h2>Dataset quality at a glance</h2><p>Compare the latest quality scores in your workspace.</p></div><TrendingUp size={19} className="muted-icon" /></div>
+            <div className="quality-bars">
+              {datasets.slice(0, 6).map(item => {
+                const score = Math.max(0, Math.min(100, Number(item.qualityScore) || 0));
+                return <div className="quality-bar-row" key={item._id}><span title={item.name}>{item.name}</span><div className="report-track"><div style={{width: `${score}%`}} /></div><strong>{score.toFixed(1)}%</strong></div>;
+              })}
+              {!datasets.length && <p className="empty-state">Your dataset quality comparison will appear here after you upload a CSV.</p>}
+            </div>
+          </div>
+          <div className="panel recommendations-panel">
+            <div className="panel-heading"><div><h2>Suggested next steps</h2><p>Guidance based on your current workspace.</p></div><Lightbulb size={19} className="muted-icon" /></div>
+            {datasets.length === 0 ? <p className="suggestion-item">Upload your first CSV to start profiling data quality.</p> : <>
+              {totalIssues > 0 && <p className="suggestion-item"><strong>Review detected issues.</strong> Your loaded datasets contain {totalIssues.toLocaleString()} quality issues. Open a dataset to inspect and treat them.</p>}
+              {highQualityCount < datasets.length && <p className="suggestion-item"><strong>Prioritise lower-scoring datasets.</strong> Start with the dataset with the lowest quality score.</p>}
+              {highQualityCount === datasets.length && <p className="suggestion-item"><strong>Great work.</strong> All loaded datasets currently score at least 95%.</p>}
+            </>}
+            <button className="text-button" type="button" onClick={() => navigateToSection("datasets")}>Review datasets <ArrowUpRight size={15}/></button>
           </div>
         </section>
 
@@ -3687,10 +3712,14 @@ async function validateSchema(column) {
           </section>
         )}
 
+          </>
+        )}
+
         {/* OPEN DATA EXPLORER */}
 
+        {currentPage === "open-data" && (
         <section
-          className="panel open-data-panel"
+          className="panel open-data-panel page-panel"
           id="open-data"
         >
           <div className="panel-heading">
@@ -3847,6 +3876,60 @@ async function validateSchema(column) {
               </p>
             )}
         </section>
+        )}
+
+        {currentPage === "reports" && (
+          <section className="page-panel">
+            <div className="page-title-block">
+              <p className="eyebrow">WORKSPACE ANALYTICS</p>
+              <h1>Reports</h1>
+              <p className="subtitle">A concise view of dataset quality across your workspace.</p>
+            </div>
+            <div className="metrics-grid report-metrics">
+              <MetricCard title="Datasets" value={datasetTotal.toLocaleString()} note="Uploaded to this workspace" icon={<Database />} />
+              <MetricCard title="Records analysed" value={totalRows.toLocaleString()} note="Across the loaded datasets" icon={<FileSpreadsheet />} />
+              <MetricCard title="Quality issues" value={totalIssues.toLocaleString()} note="Detected across loaded datasets" icon={<AlertCircle />} />
+              <MetricCard title="Average quality" value={`${averageScore}%`} note="Average dataset score" icon={<ShieldCheck />} />
+            </div>
+            <div className="panel report-panel">
+              <div className="panel-heading"><div><h2>Dataset quality report</h2><p>Compare quality scores and detected issues.</p></div><button className="text-button" onClick={() => loadDatasets(datasetPage)}><RefreshCw size={15}/> Refresh</button></div>
+              <div className="report-list">
+                {datasets.map(item => {
+                  const score = Math.max(0, Math.min(100, Number(item.qualityScore) || 0));
+                  const issues = (item.issueSummary?.missingValues || 0) + (item.issueSummary?.duplicateRows || 0) + (item.issueSummary?.invalidValues || 0);
+                  return <div className="report-item" key={item._id}><div className="report-item-heading"><strong>{item.name}</strong><span>{score.toFixed(1)}% · {issues.toLocaleString()} issues</span></div><div className="report-track"><div style={{width: `${score}%`}} /></div></div>;
+                })}
+                {!datasets.length && <p className="empty-state">Upload a dataset to generate your first report.</p>}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {currentPage === "settings" && (
+          <section className="page-panel">
+            <div className="page-title-block"><p className="eyebrow">PREFERENCES</p><h1>Settings</h1><p className="subtitle">Manage your DataLens workspace appearance and account details.</p></div>
+            <div className="panel settings-panel">
+              <div className="settings-row"><div><strong>Appearance</strong><span>Choose a comfortable theme for your workspace.</span></div><button className="secondary-button" onClick={() => setDarkMode(value => !value)}>{darkMode ? <Sun size={16}/> : <Moon size={16}/>} Switch to {darkMode ? "light" : "dark"} mode</button></div>
+              <div className="settings-row"><div><strong>Account</strong><span>{user?.name || "Workspace user"} · {user?.email || "No email available"}</span></div><span className="status-pill good">Signed in</span></div>
+              <div className="settings-row"><div><strong>API connection</strong><span>Backend endpoint: {API_URL}</span></div><span className="status-pill good">Configured</span></div>
+            </div>
+          </section>
+        )}
+
+        {currentPage === "help" && (
+          <section className="page-panel">
+            <div className="page-title-block"><p className="eyebrow">GUIDES & SUPPORT</p><h1>Help & support</h1><p className="subtitle">A practical guide to using DataLens, from uploading a CSV to exporting a cleaned version.</p></div>
+            <div className="help-grid">
+              <article className="panel help-card"><BookOpen size={22}/><h2>1. Upload a dataset</h2><p>Choose a CSV file using Upload dataset. DataLens profiles its columns, detects missing values, duplicates, invalid values and possible outliers.</p></article>
+              <article className="panel help-card"><ShieldCheck size={22}/><h2>2. Review data quality</h2><p>Open Datasets and select Review. Check the quality score, completeness, uniqueness, schema validation and version history before changing data.</p></article>
+              <article className="panel help-card"><Lightbulb size={22}/><h2>3. Fix detected issues</h2><p>Open each treatment section, select a column, inspect the flagged rows and choose a suitable strategy. Exclude legitimate observations where needed.</p></article>
+              <article className="panel help-card"><Download size={22}/><h2>4. Apply and export</h2><p>Apply cleaning to create a new version. Recheck the quality metrics and use the download actions to export the current dataset or a previous version.</p></article>
+              <article className="panel help-card"><Database size={22}/><h2>Open Data Explorer</h2><p>Search Ireland's public data catalogue, inspect dataset descriptions and open the publisher's page or available resources.</p></article>
+              <article className="panel help-card"><AlertCircle size={22}/><h2>Troubleshooting</h2><p>Use a valid CSV file, check that the API is connected, refresh the dataset list after uploads, and avoid closing the browser while a long operation is running.</p></article>
+            </div>
+            <div className="panel support-panel"><div><h2>Still need help?</h2><p>Send a message to the DataLens workspace owner. Your default mail app will open with the recipient filled in.</p></div><a className="primary-button" href={`mailto:${user?.email || ""}?subject=${encodeURIComponent("DataLens support request")}`}><Mail size={16}/> Email support</a></div>
+          </section>
+        )}
 
         {/* NON-BLOCKING RECENT TASKS */}
         {activityTasks.length > 0 && (
