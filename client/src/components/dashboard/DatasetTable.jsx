@@ -1,13 +1,6 @@
 import { FileSpreadsheet } from "lucide-react";
 
-export default function DatasetTable({
-  deleteSelectedDataset,
-  deletingDataset,
-  filteredDatasets,
-  getStatus,
-  loading,
-  openCleaningPreview,
-}) {
+export default function DatasetTable({ deleteSelectedDataset, deletingDataset, filteredDatasets, getStatus, loading, openCleaningPreview }) {
   return (
     <div className="table-wrap">
       <table>
@@ -33,10 +26,7 @@ export default function DatasetTable({
 
           {!loading &&
             filteredDatasets.map((dataset) => {
-              const issues =
-                (dataset.issueSummary?.missingValues || 0) +
-                (dataset.issueSummary?.duplicateRows || 0) +
-                (dataset.issueSummary?.invalidValues || 0);
+              const issues = (dataset.issueSummary?.missingValues || 0) + (dataset.issueSummary?.duplicateRows || 0) + (dataset.issueSummary?.invalidValues || 0);
 
               const score = Number(dataset.qualityScore) || 0;
 
@@ -53,11 +43,7 @@ export default function DatasetTable({
                       <div>
                         <strong>{dataset.name}</strong>
 
-                        <span className="dataset-date">
-                          {dataset.createdAt
-                            ? new Date(dataset.createdAt).toLocaleDateString()
-                            : "Date unavailable"}
-                        </span>
+                        <span className="dataset-date">{dataset.createdAt ? new Date(dataset.createdAt).toLocaleDateString() : "Date unavailable"}</span>
                       </div>
                     </div>
                   </td>
@@ -84,13 +70,7 @@ export default function DatasetTable({
                   </td>
 
                   <td>
-                    <span
-                      className={`status-pill ${
-                        status === "Excellent" ? "excellent" : status === "Good" ? "good" : "review"
-                      }`}
-                    >
-                      {status}
-                    </span>
+                    <span className={`status-pill ${status === "Excellent" ? "excellent" : status === "Good" ? "good" : "review"}`}>{status}</span>
                   </td>
 
                   <td>
@@ -99,12 +79,7 @@ export default function DatasetTable({
                         Review
                       </button>
 
-                      <button
-                        className="text-button danger-text"
-                        onClick={() => deleteSelectedDataset(dataset)}
-                        disabled={deletingDataset}
-                        title="Delete dataset and all versions"
-                      >
+                      <button className="text-button danger-text" onClick={() => deleteSelectedDataset(dataset)} disabled={deletingDataset} title="Delete dataset and all versions">
                         Delete
                       </button>
                     </div>

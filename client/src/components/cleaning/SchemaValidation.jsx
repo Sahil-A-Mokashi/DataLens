@@ -29,29 +29,18 @@ export default function SchemaValidation({
 }) {
   return (
     <div className="schema-validation-section">
-      <button
-        className="section-toggle"
-        type="button"
-        onClick={() => setSchemaSectionOpen((value) => !value)}
-        aria-expanded={schemaSectionOpen}
-      >
+      <button className="section-toggle" type="button" onClick={() => setSchemaSectionOpen((value) => !value)} aria-expanded={schemaSectionOpen}>
         <span>
           <h3>Schema Validation</h3>
           <small>{(selectedDataset.profile || []).length} columns in dataset</small>
         </span>
 
-        <ChevronDown
-          className={schemaSectionOpen ? "section-chevron open" : "section-chevron"}
-          size={18}
-        />
+        <ChevronDown className={schemaSectionOpen ? "section-chevron open" : "section-chevron"} size={18} />
       </button>
 
       {schemaSectionOpen && (
         <>
-          <p>
-            Review automatically inferred data types or select an expected type manually to identify
-            inconsistent values.
-          </p>
+          <p>Review automatically inferred data types or select an expected type manually to identify inconsistent values.</p>
 
           {/* COLUMN MANAGEMENT */}
 

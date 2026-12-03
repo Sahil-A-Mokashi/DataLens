@@ -1,13 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React from "react";
 
-export default function DatasetPagination({
-  datasetPage,
-  datasetTotal,
-  datasetTotalPages,
-  goToDatasetPage,
-  loading,
-}) {
+export default function DatasetPagination({ datasetPage, datasetTotal, datasetTotalPages, goToDatasetPage, loading }) {
   return (
     <>
       {datasetTotalPages > 1 && (
@@ -30,20 +24,12 @@ export default function DatasetPagination({
             </button>
 
             {Array.from({ length: datasetTotalPages }, (_, index) => index + 1)
-              .filter(
-                (page) =>
-                  Math.abs(page - datasetPage) <= 2 || page === 1 || page === datasetTotalPages,
-              )
+              .filter((page) => Math.abs(page - datasetPage) <= 2 || page === 1 || page === datasetTotalPages)
               .map((page, index, visible) => (
                 <React.Fragment key={page}>
                   {index > 0 && page - visible[index - 1] > 1 && <span>…</span>}
 
-                  <button
-                    type="button"
-                    className={`pagination-number ${page === datasetPage ? "active" : ""}`}
-                    onClick={() => goToDatasetPage(page)}
-                    disabled={loading}
-                  >
+                  <button type="button" className={`pagination-number ${page === datasetPage ? "active" : ""}`} onClick={() => goToDatasetPage(page)} disabled={loading}>
                     {page}
                   </button>
                 </React.Fragment>

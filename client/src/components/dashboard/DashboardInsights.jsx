@@ -1,11 +1,6 @@
 import { TrendingUp, Lightbulb, ArrowUpRight } from "lucide-react";
 
-export default function DashboardInsights({
-  datasets,
-  highQualityCount,
-  navigateToSection,
-  totalIssues,
-}) {
+export default function DashboardInsights({ datasets, highQualityCount, navigateToSection, totalIssues }) {
   return (
     <section className="dashboard-insights">
       <div className="panel quality-trends-panel">
@@ -29,11 +24,7 @@ export default function DashboardInsights({
               </div>
             );
           })}
-          {!datasets.length && (
-            <p className="empty-state">
-              Your dataset quality comparison will appear here after you upload a CSV.
-            </p>
-          )}
+          {!datasets.length && <p className="empty-state">Your dataset quality comparison will appear here after you upload a CSV.</p>}
         </div>
       </div>
       <div className="panel recommendations-panel">
@@ -50,15 +41,12 @@ export default function DashboardInsights({
           <>
             {totalIssues > 0 && (
               <p className="suggestion-item">
-                <strong>Review detected issues.</strong> Your loaded datasets contain{" "}
-                {totalIssues.toLocaleString()} quality issues. Open a dataset to inspect and treat
-                them.
+                <strong>Review detected issues.</strong> Your loaded datasets contain {totalIssues.toLocaleString()} quality issues. Open a dataset to inspect and treat them.
               </p>
             )}
             {highQualityCount < datasets.length && (
               <p className="suggestion-item">
-                <strong>Prioritise lower-scoring datasets.</strong> Start with the dataset with the
-                lowest quality score.
+                <strong>Prioritise lower-scoring datasets.</strong> Start with the dataset with the lowest quality score.
               </p>
             )}
             {highQualityCount === datasets.length && (

@@ -18,8 +18,7 @@ export default function SchemaTypeValidation({
         const column = profile.column;
         const inferredType = profile.inferredType;
 
-        const currentType =
-          schemaSelections[column] ?? (EXPECTED_TYPES.includes(inferredType) ? inferredType : "");
+        const currentType = schemaSelections[column] ?? (EXPECTED_TYPES.includes(inferredType) ? inferredType : "");
 
         const result = schemaResults[column];
         const isLoading = schemaLoading[column];
@@ -56,11 +55,7 @@ export default function SchemaTypeValidation({
                 </select>
               </label>
 
-              <button
-                className="secondary-button"
-                disabled={!currentType || isLoading}
-                onClick={() => validateSchema(column)}
-              >
+              <button className="secondary-button" disabled={!currentType || isLoading} onClick={() => validateSchema(column)}>
                 {isLoading ? "Validating..." : "Validate column"}
               </button>
             </div>
@@ -84,11 +79,7 @@ export default function SchemaTypeValidation({
                   </div>
                 </div>
 
-                <div
-                  className={`schema-result-status ${
-                    result.status === "valid" ? "valid" : "invalid"
-                  }`}
-                >
+                <div className={`schema-result-status ${result.status === "valid" ? "valid" : "invalid"}`}>
                   {result.status === "valid"
                     ? "All non-missing values match the selected type."
                     : result.status === "empty"
@@ -110,9 +101,7 @@ export default function SchemaTypeValidation({
                           <div>
                             <strong>Rows with schema mismatches</strong>
                             <span>
-                              Showing {start + 1}–
-                              {Math.min(start + pageSize, result.mismatches.length)} of{" "}
-                              {result.mismatches.length}
+                              Showing {start + 1}–{Math.min(start + pageSize, result.mismatches.length)} of {result.mismatches.length}
                             </span>
                           </div>
                           <span className="schema-page-size">10 rows per page</span>
@@ -138,9 +127,7 @@ export default function SchemaTypeValidation({
                                     <td>
                                       <strong>{item.row}</strong>
                                     </td>
-                                    <td className="schema-invalid-value">
-                                      {String(item.value ?? "")}
-                                    </td>
+                                    <td className="schema-invalid-value">{String(item.value ?? "")}</td>
                                     <td>{item.detectedType || "Unknown"}</td>
                                     <td>{item.expectedType || currentType}</td>
                                     {rowColumns.map((name) => (

@@ -22,35 +22,18 @@ export default function InvalidExplorer({
 }) {
   return (
     <div className="column-cleaning-section">
-      <button
-        className="section-toggle"
-        type="button"
-        onClick={() => setInvalidSectionOpen((value) => !value)}
-        aria-expanded={invalidSectionOpen}
-      >
+      <button className="section-toggle" type="button" onClick={() => setInvalidSectionOpen((value) => !value)} aria-expanded={invalidSectionOpen}>
         <span>
           <h3>Invalid Value Treatment</h3>
-          <small>
-            {(cleaningPreview.schemaColumns || []).reduce(
-              (sum, item) => sum + (item.mismatchCount || 0),
-              0,
-            )}{" "}
-            detected type mismatches
-          </small>
+          <small>{(cleaningPreview.schemaColumns || []).reduce((sum, item) => sum + (item.mismatchCount || 0), 0)} detected type mismatches</small>
         </span>
 
-        <ChevronDown
-          className={invalidSectionOpen ? "section-chevron open" : "section-chevron"}
-          size={18}
-        />
+        <ChevronDown className={invalidSectionOpen ? "section-chevron open" : "section-chevron"} size={18} />
       </button>
 
       {invalidSectionOpen && (
         <>
-          <p>
-            Select a column to inspect its invalid values. Flagged rows are highlighted. You can
-            exclude individual rows from treatment.
-          </p>
+          <p>Select a column to inspect its invalid values. Flagged rows are highlighted. You can exclude individual rows from treatment.</p>
 
           {(cleaningPreview.schemaColumns || []).length > 0 ? (
             <div className="issue-workspace">
@@ -59,9 +42,7 @@ export default function InvalidExplorer({
                   <button
                     type="button"
                     key={item.column}
-                    className={`issue-column-button ${
-                      selectedIssueColumn.invalid === item.column ? "active" : ""
-                    }`}
+                    className={`issue-column-button ${selectedIssueColumn.invalid === item.column ? "active" : ""}`}
                     onClick={() => setIssueColumn("invalid", item.column)}
                   >
                     <strong>{item.column}</strong>
@@ -71,10 +52,7 @@ export default function InvalidExplorer({
               </div>
 
               {(() => {
-                const item =
-                  cleaningPreview.schemaColumns.find(
-                    (row) => row.column === selectedIssueColumn.invalid,
-                  ) || cleaningPreview.schemaColumns[0];
+                const item = cleaningPreview.schemaColumns.find((row) => row.column === selectedIssueColumn.invalid) || cleaningPreview.schemaColumns[0];
 
                 const strategy = invalidStrategies[item.column] || {
                   method: "keep",
@@ -132,11 +110,7 @@ export default function InvalidExplorer({
                       </label>
                     </div>
 
-                    <InvalidControls
-                      item={item}
-                      setInvalidStrategies={setInvalidStrategies}
-                      strategy={strategy}
-                    />
+                    <InvalidControls item={item} setInvalidStrategies={setInvalidStrategies} strategy={strategy} />
 
                     <IssueRowsTable
                       variant="invalid"
@@ -149,9 +123,7 @@ export default function InvalidExplorer({
                       onToggle={(row, checked) =>
                         setInvalidExcludedRows((previous) => ({
                           ...previous,
-                          [item.column]: checked
-                            ? [...excluded, row]
-                            : excluded.filter((value) => value !== row),
+                          [item.column]: checked ? [...excluded, row] : excluded.filter((value) => value !== row),
                         }))
                       }
                     />

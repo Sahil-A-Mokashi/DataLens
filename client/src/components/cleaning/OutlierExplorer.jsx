@@ -22,29 +22,18 @@ export default function OutlierExplorer({
 }) {
   return (
     <div className="column-cleaning-section">
-      <button
-        className="section-toggle"
-        type="button"
-        onClick={() => setOutlierSectionOpen((value) => !value)}
-        aria-expanded={outlierSectionOpen}
-      >
+      <button className="section-toggle" type="button" onClick={() => setOutlierSectionOpen((value) => !value)} aria-expanded={outlierSectionOpen}>
         <span>
           <h3>Outlier Treatment</h3>
           <small>{cleaningPreview.totalOutliers || 0} detected outliers</small>
         </span>
 
-        <ChevronDown
-          className={outlierSectionOpen ? "section-chevron open" : "section-chevron"}
-          size={18}
-        />
+        <ChevronDown className={outlierSectionOpen ? "section-chevron open" : "section-chevron"} size={18} />
       </button>
 
       {outlierSectionOpen && (
         <>
-          <p>
-            Review outliers column by column. Adjust lower and upper constraints independently.
-            Flagged rows are highlighted; exclude legitimate observations from treatment.
-          </p>
+          <p>Review outliers column by column. Adjust lower and upper constraints independently. Flagged rows are highlighted; exclude legitimate observations from treatment.</p>
 
           {(cleaningPreview.outlierColumns || []).length > 0 ? (
             <div className="issue-workspace">
@@ -53,9 +42,7 @@ export default function OutlierExplorer({
                   <button
                     type="button"
                     key={item.column}
-                    className={`issue-column-button ${
-                      selectedIssueColumn.outlier === item.column ? "active" : ""
-                    }`}
+                    className={`issue-column-button ${selectedIssueColumn.outlier === item.column ? "active" : ""}`}
                     onClick={() => setIssueColumn("outlier", item.column)}
                   >
                     <strong>{item.column}</strong>
@@ -65,10 +52,7 @@ export default function OutlierExplorer({
               </div>
 
               {(() => {
-                const item =
-                  cleaningPreview.outlierColumns.find(
-                    (row) => row.column === selectedIssueColumn.outlier,
-                  ) || cleaningPreview.outlierColumns[0];
+                const item = cleaningPreview.outlierColumns.find((row) => row.column === selectedIssueColumn.outlier) || cleaningPreview.outlierColumns[0];
 
                 const strategy = outlierStrategies[item.column] || {
                   method: "keep",
@@ -126,11 +110,7 @@ export default function OutlierExplorer({
                       </label>
                     </div>
 
-                    <OutlierControls
-                      item={item}
-                      setOutlierStrategies={setOutlierStrategies}
-                      strategy={strategy}
-                    />
+                    <OutlierControls item={item} setOutlierStrategies={setOutlierStrategies} strategy={strategy} />
 
                     <IssueRowsTable
                       variant="outlier"
@@ -142,9 +122,7 @@ export default function OutlierExplorer({
                       onToggle={(row, checked) =>
                         setOutlierExcludedRows((previous) => ({
                           ...previous,
-                          [item.column]: checked
-                            ? [...excluded, row]
-                            : excluded.filter((value) => value !== row),
+                          [item.column]: checked ? [...excluded, row] : excluded.filter((value) => value !== row),
                         }))
                       }
                     />

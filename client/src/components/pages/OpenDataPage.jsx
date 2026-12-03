@@ -1,15 +1,6 @@
 import { AlertCircle, ArrowUpRight } from "lucide-react";
 
-export default function OpenDataPage({
-  currentPage,
-  openDataError,
-  openDataLoading,
-  openDataQuery,
-  openDataResults,
-  openDataTotal,
-  searchOpenData,
-  setOpenDataQuery,
-}) {
+export default function OpenDataPage({ currentPage, openDataError, openDataLoading, openDataQuery, openDataResults, openDataTotal, searchOpenData, setOpenDataQuery }) {
   return (
     <>
       {currentPage === "open-data" && (
@@ -50,8 +41,7 @@ export default function OpenDataPage({
           {!openDataLoading && openDataResults.length > 0 && (
             <>
               <p className="open-data-count">
-                Showing {openDataResults.length} results from {openDataTotal.toLocaleString()}{" "}
-                matching catalogue records.
+                Showing {openDataResults.length} results from {openDataTotal.toLocaleString()} matching catalogue records.
               </p>
 
               <div className="open-data-results">
@@ -66,9 +56,7 @@ export default function OpenDataPage({
                       <span className="status-pill good">Public dataset</span>
                     </div>
 
-                    <p className="open-data-description">
-                      {dataset.description || "No description provided by the publisher."}
-                    </p>
+                    <p className="open-data-description">{dataset.description || "No description provided by the publisher."}</p>
 
                     <div className="open-data-meta">
                       <span>
@@ -76,10 +64,7 @@ export default function OpenDataPage({
                       </span>
 
                       <span>
-                        <strong>Modified:</strong>{" "}
-                        {dataset.modified
-                          ? new Date(dataset.modified).toLocaleDateString()
-                          : "Not specified"}
+                        <strong>Modified:</strong> {dataset.modified ? new Date(dataset.modified).toLocaleDateString() : "Not specified"}
                       </span>
                     </div>
 
@@ -96,12 +81,7 @@ export default function OpenDataPage({
                         <strong>Available resources</strong>
 
                         {dataset.resources.slice(0, 4).map((resource) => (
-                          <a
-                            key={resource.id}
-                            href={resource.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
+                          <a key={resource.id} href={resource.url} target="_blank" rel="noopener noreferrer">
                             {resource.name} ({resource.format})
                             <ArrowUpRight size={14} />
                           </a>
@@ -109,12 +89,7 @@ export default function OpenDataPage({
                       </div>
                     )}
 
-                    <a
-                      className="open-data-portal-link"
-                      href={dataset.portalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a className="open-data-portal-link" href={dataset.portalUrl} target="_blank" rel="noopener noreferrer">
                       View dataset on data.gov.ie <ArrowUpRight size={15} />
                     </a>
                   </article>
@@ -124,9 +99,7 @@ export default function OpenDataPage({
           )}
 
           {!openDataLoading && openDataResults.length === 0 && !openDataError && (
-            <p className="open-data-empty">
-              Search for transport, housing, population or other public datasets.
-            </p>
+            <p className="open-data-empty">Search for transport, housing, population or other public datasets.</p>
           )}
         </section>
       )}

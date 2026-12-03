@@ -37,10 +37,7 @@ export default function MissingCellsOverview({
                         <strong>{cell.column}</strong>
                       </td>
                       {datasetColumns.map((column) => (
-                        <td
-                          key={column}
-                          className={column === cell.column ? "missing-cell-highlight" : ""}
-                        >
+                        <td key={column} className={column === cell.column ? "missing-cell-highlight" : ""}>
                           {column === cell.column ? "Missing" : String(record[column] ?? "")}
                         </td>
                       ))}
@@ -56,12 +53,7 @@ export default function MissingCellsOverview({
               Showing {missingCellsStart}–{missingCellsEnd} of {missingCells.length} missing cells
             </span>
             <div className="pagination-buttons">
-              <button
-                type="button"
-                className="secondary-button"
-                disabled={missingCellsPage <= 1}
-                onClick={() => setMissingCellsPage((page) => Math.max(1, page - 1))}
-              >
+              <button type="button" className="secondary-button" disabled={missingCellsPage <= 1} onClick={() => setMissingCellsPage((page) => Math.max(1, page - 1))}>
                 Previous
               </button>
               <span>
@@ -71,9 +63,7 @@ export default function MissingCellsOverview({
                 type="button"
                 className="secondary-button"
                 disabled={missingCellsPage >= missingCellsTotalPages}
-                onClick={() =>
-                  setMissingCellsPage((page) => Math.min(missingCellsTotalPages, page + 1))
-                }
+                onClick={() => setMissingCellsPage((page) => Math.min(missingCellsTotalPages, page + 1))}
               >
                 Next
               </button>

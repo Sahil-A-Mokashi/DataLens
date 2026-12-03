@@ -27,11 +27,7 @@ export default function VersionDetails({ selectedVersion, setSelectedVersion }) 
 
             <div className="dataset-health-card">
               <span>Quality score</span>
-              <strong>
-                {selectedVersion.qualityScore == null
-                  ? "Not assessed"
-                  : `${Number(selectedVersion.qualityScore).toFixed(2)}%`}
-              </strong>
+              <strong>{selectedVersion.qualityScore == null ? "Not assessed" : `${Number(selectedVersion.qualityScore).toFixed(2)}%`}</strong>
             </div>
 
             <div className="dataset-health-card">
@@ -46,11 +42,7 @@ export default function VersionDetails({ selectedVersion, setSelectedVersion }) 
 
             <div className="dataset-health-card">
               <span>Created</span>
-              <strong>
-                {selectedVersion.createdAt
-                  ? new Date(selectedVersion.createdAt).toLocaleString()
-                  : "—"}
-              </strong>
+              <strong>{selectedVersion.createdAt ? new Date(selectedVersion.createdAt).toLocaleString() : "—"}</strong>
             </div>
           </div>
 
@@ -74,20 +66,12 @@ export default function VersionDetails({ selectedVersion, setSelectedVersion }) 
               <div className="dataset-health-card" key={metric.label}>
                 <span>{metric.label}</span>
 
-                <strong>
-                  {typeof metric.value === "number"
-                    ? `${metric.value.toFixed(2)}%`
-                    : "Not assessed"}
-                </strong>
+                <strong>{typeof metric.value === "number" ? `${metric.value.toFixed(2)}%` : "Not assessed"}</strong>
 
                 <div className="health-track">
                   <div
                     style={{
-                      width: `${
-                        typeof metric.value === "number"
-                          ? Math.min(100, Math.max(0, metric.value))
-                          : 0
-                      }%`,
+                      width: `${typeof metric.value === "number" ? Math.min(100, Math.max(0, metric.value)) : 0}%`,
                     }}
                   />
                 </div>

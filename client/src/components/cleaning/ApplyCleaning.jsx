@@ -1,12 +1,6 @@
 import { Sparkles } from "lucide-react";
 
-export default function ApplyCleaning({
-  applyCleaning,
-  cleaning,
-  columnStrategies,
-  invalidStrategies,
-  outlierStrategies,
-}) {
+export default function ApplyCleaning({ applyCleaning, cleaning, columnStrategies, invalidStrategies, outlierStrategies }) {
   return (
     <div className="cleaning-action">
       <button
@@ -14,16 +8,10 @@ export default function ApplyCleaning({
         onClick={applyCleaning}
         disabled={
           cleaning ||
-          [
-            ...Object.values(columnStrategies),
-            ...Object.values(invalidStrategies),
-            ...Object.values(outlierStrategies),
-          ].some(
+          [...Object.values(columnStrategies), ...Object.values(invalidStrategies), ...Object.values(outlierStrategies)].some(
             (strategy) => strategy.method === "custom" && !String(strategy.value || "").trim(),
           ) ||
-          Object.values(invalidStrategies).some(
-            (strategy) => strategy.method !== "keep" && !strategy.expectedType,
-          )
+          Object.values(invalidStrategies).some((strategy) => strategy.method !== "keep" && !strategy.expectedType)
         }
       >
         <Sparkles size={16} />
