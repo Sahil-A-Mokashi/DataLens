@@ -1,4 +1,3 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import "./styles/base.css";
 import "./styles/auth.css";
@@ -15,8 +14,6 @@ import "./styles/dark-theme.css";
 import DashboardPage from "./components/pages/DashboardPage";
 import ActivityTray from "./components/layout/ActivityTray";
 import AuthPage from "./components/pages/AuthPage";
-import DashboardGrid from "./components/dashboard/DashboardGrid";
-import DatasetReview from "./components/dataset/DatasetReview";
 import useAuthState from "./hooks/useAuthState";
 import useDatasetState from "./hooks/useDatasetState";
 import useCleaningState from "./hooks/useCleaningState";
@@ -37,30 +34,12 @@ import useOpenData from "./hooks/useOpenData";
 import useDashboardMetrics from "./hooks/useDashboardMetrics";
 import Sidebar from "./components/layout/Sidebar";
 import Topbar from "./components/layout/Topbar";
-import PageHeading from "./components/dashboard/PageHeading";
-import MetricsGrid from "./components/dashboard/MetricsGrid";
-import DatasetFilters from "./components/dashboard/DatasetFilters";
-import DatasetTable from "./components/dashboard/DatasetTable";
-import DatasetPagination from "./components/dashboard/DatasetPagination";
-import QualityOverview from "./components/dashboard/QualityOverview";
-import DashboardInsights from "./components/dashboard/DashboardInsights";
-import ExportActions from "./components/dataset/ExportActions";
-import DatasetHealth from "./components/dataset/DatasetHealth";
-import VersionHistory from "./components/dataset/VersionHistory";
-import SchemaValidation from "./components/cleaning/SchemaValidation";
-import MissingCellsOverview from "./components/cleaning/MissingCellsOverview";
-import MissingTreatment from "./components/cleaning/MissingTreatment";
-import InvalidExplorer from "./components/cleaning/InvalidExplorer";
-import OutlierExplorer from "./components/cleaning/OutlierExplorer";
-import ApplyCleaning from "./components/cleaning/ApplyCleaning";
 import OpenDataPage from "./components/pages/OpenDataPage";
 import ReportsPage from "./components/pages/ReportsPage";
 import SettingsPage from "./components/pages/SettingsPage";
 import HelpPage from "./components/pages/HelpPage";
 import Footer from "./components/layout/Footer";
 
-import MetricCard from "./components/common/MetricCard";
-import IssueRowsTable from "./components/issues/IssueRowsTable";
 
 function App() {
   const { authForm, authLoading, authMode, setAuthForm, setAuthLoading, setAuthMode, setToken, setUser, token, user } = useAuthState();
