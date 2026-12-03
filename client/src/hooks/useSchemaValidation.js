@@ -4,7 +4,9 @@ export default function useSchemaValidation({
   apiRequest,
   schemaSelections,
   selectedDataset,
+  setCleaningPreview,
   setError,
+  setInvalidStrategies,
   setSchemaLoading,
   setSchemaResults,
   setSchemaSelections,
@@ -12,6 +14,22 @@ export default function useSchemaValidation({
   const datasetColumns = selectedDataset?.columns || [];
 
   const getRecordForRow = (rowNumber) => selectedDataset?.records?.[Number(rowNumber) - 2] || {};
+
+  /** Mirrors a manual validation into the Invalid Value Treatment list. */
+  function syncInvalidTreatment(column, expectedType, validation) {
+    const mismatches = validation?.mismatches || [];
+    setCleaningPreview((preview) => {
+      if (!preview) return preview;
+      const others = (preview.schemaColumns || []).filter((item) => item.column !== column);
+      if (!mismatches.length) return { ...preview, schemaColumns: others };
+      const entry = { column, inferredType: expectedType, mismatchCount: validation.mismatchCount ?? mismatches.length, mismatches };
+      return { ...preview, schemaColumns: [...others, entry].sort((a, b) => datasetColumns.indexOf(a.column) - datasetColumns.indexOf(b.column)) };
+    });
+    setInvalidStrategies((previous) => ({
+      ...previous,
+      [column]: { method: "keep", value: "", ...previous[column], expectedType },
+    }));
+  }
 
   async function validateSchema(column) {
     if (!selectedDataset) return;
@@ -57,6 +75,7 @@ export default function useSchemaValidation({
         ...previous,
         [column]: data.validation,
       }));
+      syncInvalidTreatment(column, expectedType, data.validation);
     } catch (err) {
       setError(err.message);
     } finally {
