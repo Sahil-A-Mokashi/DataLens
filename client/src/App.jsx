@@ -1,6 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-import "./App.css";
+import "./styles/base.css";
+import "./styles/auth.css";
+import "./styles/workspace.css";
+import "./styles/brand.css";
+import "./styles/cleaning.css";
+import "./styles/schema.css";
+import "./styles/health.css";
+import "./styles/assessment-layout.css";
+import "./styles/polish.css";
+import "./styles/layout-fixes.css";
+import "./styles/issue-tables.css";
+import "./styles/dark-theme.css";
 import DashboardPage from "./components/pages/DashboardPage";
 import ActivityTray from "./components/layout/ActivityTray";
 import AuthPage from "./components/pages/AuthPage";
@@ -49,7 +60,6 @@ import HelpPage from "./components/pages/HelpPage";
 import Footer from "./components/layout/Footer";
 
 import MetricCard from "./components/common/MetricCard";
-import "./styles/issue-tables.css";
 import IssueRowsTable from "./components/issues/IssueRowsTable";
 
 function App() {
