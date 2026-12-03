@@ -9,6 +9,7 @@ import "./styles/health.css";
 import "./styles/assessment-layout.css";
 import "./styles/polish.css";
 import "./styles/layout-fixes.css";
+import "./styles/compact.css";
 import "./styles/issue-tables.css";
 import "./styles/task-dock.css";
 import "./styles/dark-theme.css";
@@ -246,6 +247,8 @@ function App() {
   });
   const { datasetColumns, getRecordForRow, validateSchema } = useSchemaValidation({
     apiRequest,
+    setCleaningPreview,
+    setInvalidStrategies,
     schemaSelections,
     selectedDataset,
     setError,
