@@ -40,16 +40,15 @@
   transform: rotate(180deg);
 }
 
-.schema-validation-list,
-.column-cleaning-section {
+.schema-validation-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
-.schema-validation-section > p,
-.column-cleaning-section > p,
-.column-cleaning-section > .section-toggle {
+.column-cleaning-section { display: block; }
+
+.schema-validation-section > p {
   grid-column: 1 / -1;
 }
 
