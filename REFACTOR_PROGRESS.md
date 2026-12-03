@@ -8,6 +8,8 @@ Read this first when resuming work. Update it with every commit.
       (sticky Exclude/Row columns, highlighted problem cells, direction column for outliers, dark mode)
       with styles in `client/src/styles/issue-tables.css`.
 
+- [x] UI round 2: issue explorer layout bug (3-col grid on `.column-cleaning-section`) fixed; schema validation 4 cards/row; filters grid no overflow; sidebar buttons transparent; quick insights + next steps replaced by quality distribution chart; collapsible `ActivityTray` dock (`styles/task-dock.css`); help email from `SUPPORT_EMAIL` in `client/src/constants/index.js`.
+
 ## Pending (in order)
 - [x] client: constants + MetricCard extracted.
 - [x] client: JSX split into components under `client/src/components/{layout,dashboard,dataset,cleaning,pages}` (App.jsx ~1700 lines of state/logic remain).
