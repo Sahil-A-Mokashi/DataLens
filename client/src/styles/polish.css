@@ -159,3 +159,7 @@
 .distribution-row strong { text-align: right; }
 
 .dataset-filters input,.dataset-filters select { width:100%; min-width:0; box-sizing:border-box; }
+@media (max-width:600px) {
+  .dataset-filters { padding:12px; }
+  .schema-mismatch-heading { align-items:flex-start; flex-direction:column; }
+}
