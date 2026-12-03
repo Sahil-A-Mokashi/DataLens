@@ -1,7 +1,7 @@
 /* Invalid-value & outlier row tables (imported after App.css to override legacy rules) */
-.issue-rows-table { max-height: 360px; overflow: auto; border: 1px solid #e5eaf1; border-radius: 8px; background: #fff; }
+.issue-rows-table { max-height: 300px; overflow: auto; border: 1px solid #e5eaf1; border-radius: 8px; background: #fff; }
 .issue-rows-table table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
-.issue-rows-table th, .issue-rows-table td { padding: 9px 12px; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid #edf0f4; }
+.issue-rows-table th, .issue-rows-table td { padding: 6px 12px; line-height: 1.3; vertical-align: middle; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid #edf0f4; }
 .issue-rows-table thead th { position: sticky; top: 0; z-index: 3; background: #f4f7fb; color: #647187; font-size: 10px; text-transform: uppercase; }
 .issue-rows-table .sticky-col { position: sticky; z-index: 2; }
 .issue-rows-table tbody .sticky-col { background: #fff; }

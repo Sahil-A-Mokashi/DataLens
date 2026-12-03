@@ -103,7 +103,10 @@ h1 { font-size:clamp(25px,2.2vw,32px); }
 .issue-detail-panel { min-height:100%; }
 .issue-rows-table { max-height:440px; }
 .issue-rows-table table { width:100%; min-width:100%; table-layout:auto; }
-.schema-validation-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.schema-validation-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:1400px) { .schema-validation-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:1000px) { .schema-validation-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) { .schema-validation-list { grid-template-columns:1fr; } }
 .schema-validation-card { min-width:0; }
 .schema-full-row-table { max-height:420px; }
 .schema-full-row-table table { min-width:100%; }
