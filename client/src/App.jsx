@@ -10,6 +10,7 @@ import "./styles/assessment-layout.css";
 import "./styles/polish.css";
 import "./styles/layout-fixes.css";
 import "./styles/issue-tables.css";
+import "./styles/task-dock.css";
 import "./styles/dark-theme.css";
 import DashboardPage from "./components/pages/DashboardPage";
 import ActivityTray from "./components/layout/ActivityTray";

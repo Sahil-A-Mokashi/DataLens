@@ -8,3 +8,4 @@ export const EXPECTED_TYPES = [
   "boolean",
   "date"
 ];
+export const SUPPORT_EMAIL = "sahilmokashi6.1@gmail.com"; // Help & support contact; change here only

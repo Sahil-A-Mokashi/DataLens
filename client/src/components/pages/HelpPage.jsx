@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL } from "../../constants";
 import { BookOpen, ShieldCheck, Lightbulb, Download, Database, AlertCircle, Mail } from "lucide-react";
 
 export default function HelpPage({ currentPage, user }) {
@@ -47,7 +48,7 @@ export default function HelpPage({ currentPage, user }) {
               <h2>Still need help?</h2>
               <p>Send a message to the DataLens workspace owner. Your default mail app will open with the recipient filled in.</p>
             </div>
-            <a className="primary-button" href={`mailto:${user?.email || ""}?subject=${encodeURIComponent("DataLens support request")}`}>
+            <a className="primary-button" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("DataLens support request")}`}>
               <Mail size={16} /> Email support
             </a>
           </div>

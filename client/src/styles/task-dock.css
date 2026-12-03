@@ -1,0 +1,20 @@
+/* Floating activity dock (components/layout/ActivityTray.jsx) */
+.task-dock-fab, .task-dock { position: fixed; right: 18px; bottom: 18px; z-index: 60; }
+.task-dock-fab { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #1f6feb; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(20, 40, 80, .28); }
+.task-dock-lens { position: absolute; right: 9px; bottom: 9px; }
+.task-dock-badge { position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #e5484d; font-size: 10px; display: grid; place-items: center; }
+.task-dock { width: 250px; max-height: 280px; overflow: auto; padding: 10px 12px; border: 1px solid #e3e8ef; border-radius: 12px; background: #fff; box-shadow: 0 10px 28px rgba(20, 40, 80, .18); font-size: 12px; }
+.task-dock-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.task-dock-head strong { font-size: 12px; color: #263247; }
+.task-dock-head button { border: 0; background: transparent; cursor: pointer; color: #7b8797; display: grid; padding: 2px; }
+.task-dock-empty { margin: 8px 0 4px; color: #8792a2; }
+.task-dock-item { padding: 7px 0; border-top: 1px solid #f0f2f5; }
+.task-dock-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.task-dock-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #344054; }
+.task-dock-row em { font-style: normal; color: #1f6feb; font-weight: 700; }
+.task-dock-row .ok { color: #22a06b; } .task-dock-row .bad { color: #d64545; }
+.task-dock-track { height: 4px; margin-top: 6px; border-radius: 2px; background: #e8edf4; overflow: hidden; }
+.task-dock-track div { height: 100%; background: #1f6feb; transition: width .3s; }
+.task-dock small { color: #d64545; }
+:root[data-theme="dark"] .task-dock { background: #172235; border-color: #2a3a52; }
+:root[data-theme="dark"] .task-dock-head strong, :root[data-theme="dark"] .task-dock-row span { color: #e7edf7; }
