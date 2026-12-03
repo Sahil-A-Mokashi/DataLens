@@ -11,7 +11,8 @@ Read this first when resuming work. Update it with every commit.
 ## Pending (in order)
 - [x] client: constants + MetricCard extracted.
 - [x] client: JSX split into components under `client/src/components/{layout,dashboard,dataset,cleaning,pages}` (App.jsx ~1700 lines of state/logic remain).
-- [ ] client: extract App state/logic into hooks under `client/src/hooks/` (auth, datasets, cleaning, schema columns, open data, activity tasks, api).
+- [x] client: App state/logic extracted into `client/src/hooks/` (18 hooks).
+- [ ] client: App.jsx is still ~850 lines (verbose component prop tags) — pass grouped props / context to shrink.
 - [ ] client: split `App.css` (1500+ lines) into `client/src/styles/*.css`.
 - [ ] server: split `controllers/datasetController.js` (~1480 lines) and `controllers/cleaningController.js` (~1160 lines) into services/utils; split `services/profilingService.js` (~790 lines).
 - [ ] Verify `npx vite build` and server start after each step.
