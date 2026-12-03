@@ -8,9 +8,7 @@ export default function PageHeading({ handleFileUpload, uploading }) {
 
         <h1>Data Quality Command Center</h1>
 
-        <p className="subtitle">
-          Profile, monitor, clean and prepare your data for reliable analytics and machine learning.
-        </p>
+        <p className="subtitle">Profile, monitor, clean and prepare your data for reliable analytics and machine learning.</p>
       </div>
 
       <label className="primary-button upload-button">
@@ -18,13 +16,7 @@ export default function PageHeading({ handleFileUpload, uploading }) {
 
         {uploading ? "Uploading..." : "Upload dataset"}
 
-        <input
-          type="file"
-          accept=".csv,text/csv"
-          onChange={handleFileUpload}
-          disabled={uploading}
-          hidden
-        />
+        <input type="file" accept=".csv,text/csv" onChange={handleFileUpload} disabled={uploading} hidden />
       </label>
     </section>
   );

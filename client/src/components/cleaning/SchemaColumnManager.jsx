@@ -22,22 +22,14 @@ export default function SchemaColumnManager({
           <p>Add, rename, remove or restore columns. Every change creates a new dataset version.</p>
         </div>
 
-        <button
-          className="secondary-button"
-          type="button"
-          onClick={() => setColumnManagerOpen((value) => !value)}
-        >
+        <button className="secondary-button" type="button" onClick={() => setColumnManagerOpen((value) => !value)}>
           {columnManagerOpen ? "Hide tools" : "Manage columns"}
         </button>
       </div>
 
       {columnManagerOpen && (
         <>
-          <SchemaAddForm
-            addSchemaColumn={addSchemaColumn}
-            newColumn={newColumn}
-            setNewColumn={setNewColumn}
-          />
+          <SchemaAddForm addSchemaColumn={addSchemaColumn} newColumn={newColumn} setNewColumn={setNewColumn} />
 
           <SchemaColumnList
             removeSchemaColumn={removeSchemaColumn}

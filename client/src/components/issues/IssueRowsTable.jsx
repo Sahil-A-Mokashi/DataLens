@@ -6,16 +6,7 @@ const EXTRA_COLUMNS = {
   outlier: [{ label: "Direction", get: (row) => row.direction || "—" }],
 };
 
-export default function IssueRowsTable({
-  variant,
-  columns,
-  rows,
-  issueColumn,
-  excluded,
-  getRecord,
-  onToggle,
-  expectedFallback,
-}) {
+export default function IssueRowsTable({ variant, columns, rows, issueColumn, excluded, getRecord, onToggle, expectedFallback }) {
   const extras = EXTRA_COLUMNS[variant];
   const emptyText = variant === "invalid" ? "No invalid values detected." : "No outliers detected.";
 
@@ -43,23 +34,11 @@ export default function IssueRowsTable({
             return (
               <tr key={`${row.row}-${index}`} className={flagged ? "issue-highlight-row" : ""}>
                 <td className="sticky-col sticky-col-1">
-                  {flagged ? (
-                    <input
-                      type="checkbox"
-                      checked={excluded.includes(row.row)}
-                      onChange={(event) => onToggle(row.row, event.target.checked)}
-                    />
-                  ) : (
-                    "—"
-                  )}
+                  {flagged ? <input type="checkbox" checked={excluded.includes(row.row)} onChange={(event) => onToggle(row.row, event.target.checked)} /> : "—"}
                 </td>
                 <td className="sticky-col sticky-col-2">{row.row}</td>
                 {columns.map((column) => (
-                  <td
-                    key={column}
-                    title={String(record[column] ?? "")}
-                    className={flagged && column === issueColumn ? "problem-cell" : ""}
-                  >
+                  <td key={column} title={String(record[column] ?? "")} className={flagged && column === issueColumn ? "problem-cell" : ""}>
                     {String(record[column] ?? "")}
                   </td>
                 ))}

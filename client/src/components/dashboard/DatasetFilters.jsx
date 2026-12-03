@@ -1,21 +1,9 @@
-export default function DatasetFilters({
-  datasetSortOrder,
-  dateFilterField,
-  dateFrom,
-  dateTo,
-  setDatasetSortOrder,
-  setDateFilterField,
-  setDateFrom,
-  setDateTo,
-}) {
+export default function DatasetFilters({ datasetSortOrder, dateFilterField, dateFrom, dateTo, setDatasetSortOrder, setDateFilterField, setDateFrom, setDateTo }) {
   return (
     <div className="dataset-filters">
       <label>
         Date field
-        <select
-          value={dateFilterField}
-          onChange={(event) => setDateFilterField(event.target.value)}
-        >
+        <select value={dateFilterField} onChange={(event) => setDateFilterField(event.target.value)}>
           <option value="uploaded">Upload date</option>
           <option value="analysed">Last analysed</option>
         </select>
@@ -28,20 +16,12 @@ export default function DatasetFilters({
 
       <label>
         To
-        <input
-          type="date"
-          value={dateTo}
-          min={dateFrom || undefined}
-          onChange={(event) => setDateTo(event.target.value)}
-        />
+        <input type="date" value={dateTo} min={dateFrom || undefined} onChange={(event) => setDateTo(event.target.value)} />
       </label>
 
       <label>
         Sort
-        <select
-          value={datasetSortOrder}
-          onChange={(event) => setDatasetSortOrder(event.target.value)}
-        >
+        <select value={datasetSortOrder} onChange={(event) => setDatasetSortOrder(event.target.value)}>
           <option value="recent">Newest first</option>
           <option value="oldest">Oldest first</option>
         </select>

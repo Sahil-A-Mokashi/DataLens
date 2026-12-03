@@ -11,11 +11,7 @@ export default function ExportActions({ exportDataset, selectedDataset, versions
       {versions
         .filter((version) => version.versionNumber > 1)
         .map((version) => (
-          <button
-            key={version.versionNumber}
-            className="secondary-button"
-            onClick={() => exportDataset(selectedDataset, version.versionNumber)}
-          >
+          <button key={version.versionNumber} className="secondary-button" onClick={() => exportDataset(selectedDataset, version.versionNumber)}>
             <Download size={16} />
             Download V{version.versionNumber}
           </button>

@@ -1,11 +1,4 @@
-export default function SchemaColumnList({
-  removeSchemaColumn,
-  renameDrafts,
-  renameSchemaColumn,
-  restoreSchemaColumn,
-  selectedDataset,
-  setRenameDrafts,
-}) {
+export default function SchemaColumnList({ removeSchemaColumn, renameDrafts, renameSchemaColumn, restoreSchemaColumn, selectedDataset, setRenameDrafts }) {
   return (
     <div className="schema-column-management-list">
       {(selectedDataset.columns || []).map((column) => (
@@ -23,19 +16,11 @@ export default function SchemaColumnList({
             }
           />
 
-          <button
-            className="secondary-button"
-            type="button"
-            onClick={() => renameSchemaColumn(column)}
-          >
+          <button className="secondary-button" type="button" onClick={() => renameSchemaColumn(column)}>
             Rename
           </button>
 
-          <button
-            className="text-button danger-text"
-            type="button"
-            onClick={() => removeSchemaColumn(column)}
-          >
+          <button className="text-button danger-text" type="button" onClick={() => removeSchemaColumn(column)}>
             Remove
           </button>
         </div>
@@ -50,11 +35,7 @@ export default function SchemaColumnList({
               <span>{item.name}</span>
               <span className="muted-copy">Archived</span>
 
-              <button
-                className="secondary-button"
-                type="button"
-                onClick={() => restoreSchemaColumn(item.name)}
-              >
+              <button className="secondary-button" type="button" onClick={() => restoreSchemaColumn(item.name)}>
                 Restore
               </button>
             </div>

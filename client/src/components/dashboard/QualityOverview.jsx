@@ -1,12 +1,6 @@
 import { ChevronDown, AlertCircle, CheckCircle2, Users } from "lucide-react";
 
-export default function QualityOverview({
-  averageScore,
-  datasetTotal,
-  highQualityCount,
-  totalIssues,
-  user,
-}) {
+export default function QualityOverview({ averageScore, datasetTotal, highQualityCount, totalIssues, user }) {
   return (
     <div className="right-column">
       <div className="panel overview-panel" id="quality">

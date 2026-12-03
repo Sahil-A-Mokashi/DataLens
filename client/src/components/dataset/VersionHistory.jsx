@@ -7,11 +7,7 @@ export default function VersionHistory({ selectedVersion, setSelectedVersion, ve
       <h3>Version history</h3>
       <p>Track changes made to this dataset.</p>
 
-      <VersionsTable
-        selectedVersion={selectedVersion}
-        setSelectedVersion={setSelectedVersion}
-        versions={versions}
-      />
+      <VersionsTable selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} />
 
       {/* SELECTED VERSION DETAILS */}
 
