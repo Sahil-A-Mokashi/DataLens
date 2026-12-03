@@ -32,32 +32,6 @@
 .schema-full-row-table .schema-invalid-value { color:#b42318; font-weight:700; background:#fff7f5; }
 .schema-mismatch-pagination { padding-top:11px; color:#667085; font-size:11px; }
 .schema-mismatch-pagination > div { display:flex; gap:7px; }
-.activity-tray {
-  position:fixed; right:22px; bottom:18px; z-index:1000; width:min(360px,calc(100vw - 28px));
-  max-height:310px; overflow:auto; padding:13px 14px; border:1px solid #dfe6ef; border-radius:13px;
-  background:rgba(255,255,255,.97); box-shadow:0 10px 35px rgba(25,42,70,.16); backdrop-filter:blur(12px);
-}
-.activity-tray-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:9px; border-bottom:1px solid #edf0f4; }
-.activity-tray-heading strong { color:#263247; font-size:13px; }
-.activity-tray-heading span { color:#8792a2; font-size:10px; }
-.activity-task-list { display:flex; flex-direction:column; }
-.activity-task { padding:10px 0; border-bottom:1px solid #f0f2f5; }
-.activity-task:last-child { border-bottom:0; padding-bottom:1px; }
-.activity-task-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.activity-task-label { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#475467; font-size:11px; font-weight:600; }
-.activity-task-percent { color:#3978df; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; }
-.activity-task-done,.activity-task-error { display:inline-flex; align-items:center; gap:4px; flex-shrink:0; font-size:10px; font-weight:700; }
-.activity-task-done { color:#15945b; }
-.activity-task-error { color:#c0392b; }
-.activity-progress-track { height:5px; margin-top:8px; overflow:hidden; border-radius:99px; background:#e9eef5; }
-.activity-progress-track > div { height:100%; border-radius:inherit; background:linear-gradient(90deg,#4b83df,#2c9b70); transition:width .25s ease; }
-.activity-error-detail { display:block; margin-top:5px; color:#b42318; font-size:10px; overflow-wrap:anywhere; }
-@media (max-width:850px) { .dataset-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:600px) {
-  .dataset-filters { grid-template-columns:1fr; padding:12px; }
-  .activity-tray { right:10px; bottom:10px; width:min(340px,calc(100vw - 20px)); }
-  .schema-mismatch-heading { align-items:flex-start; flex-direction:column; }
-}
 
 /* =====================================================
    DATAlens — FULL-WIDTH ISSUE EXPLORER
