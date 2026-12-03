@@ -14,7 +14,8 @@ Read this first when resuming work. Update it with every commit.
 - [x] client: App state/logic extracted into `client/src/hooks/` (18 hooks).
 - [x] client: AuthPage, DashboardPage, DatasetReview, CleaningSections, ActivityTray extracted. App.jsx (~470 lines) is mostly hook destructuring + page routing; DashboardPage ~240 lines (long prop lists). Could be trimmed with a React context.
 - [x] client: App.css split into `client/src/styles/*.css` (imported in App.jsx in original cascade order).
-- [ ] server: split `controllers/datasetController.js` (~1480 lines) and `controllers/cleaningController.js` (~1160 lines) into services/utils; split `services/profilingService.js` (~790 lines).
+- [x] server: datasetController split into `controllers/dataset/*`, `services/datasetService.js`, `utils/*`, `middleware/uploadMiddleware.js`.
+- [ ] server: split `controllers/cleaningController.js` (applyCleaning ~520 lines needs internal splitting) and `services/profilingService.js`.
 - [ ] Verify `npx vite build` and server start after each step.
 
 ## Notes
