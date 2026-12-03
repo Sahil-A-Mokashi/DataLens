@@ -6,8 +6,6 @@ import SchemaValidation from "../cleaning/SchemaValidation";
 import MissingCellsOverview from "../cleaning/MissingCellsOverview";
 import MissingTreatment from "../cleaning/MissingTreatment";
 import InvalidExplorer from "../cleaning/InvalidExplorer";
-import OutlierExplorer from "../cleaning/OutlierExplorer";
-import ApplyCleaning from "../cleaning/ApplyCleaning";
 import CleaningSections from "../cleaning/CleaningSections";
 
 export default function DatasetReview({

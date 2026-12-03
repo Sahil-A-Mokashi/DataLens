@@ -1,4 +1,3 @@
-const Dataset = require("../../models/Dataset");
 const { findOwnedDataset } = require("../../services/datasetService");
 const { validateValuesAgainstType } = require("../../utils/columnValidation");
 

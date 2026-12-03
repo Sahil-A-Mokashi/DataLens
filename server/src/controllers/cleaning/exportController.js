@@ -1,4 +1,3 @@
-const Dataset = require("../../models/Dataset");
 const DatasetVersion = require("../../models/DatasetVersion");
 const Papa = require("papaparse");
 const { findDataset } = require("../../services/cleaning/versionService");
