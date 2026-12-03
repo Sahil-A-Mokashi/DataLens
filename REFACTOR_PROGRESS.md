@@ -15,7 +15,8 @@ Read this first when resuming work. Update it with every commit.
 - [x] client: AuthPage, DashboardPage, DatasetReview, CleaningSections, ActivityTray extracted. App.jsx (~470 lines) is mostly hook destructuring + page routing; DashboardPage ~240 lines (long prop lists). Could be trimmed with a React context.
 - [x] client: App.css split into `client/src/styles/*.css` (imported in App.jsx in original cascade order).
 - [x] server: datasetController split into `controllers/dataset/*`, `services/datasetService.js`, `utils/*`, `middleware/uploadMiddleware.js`.
-- [ ] server: split `controllers/cleaningController.js` (applyCleaning ~520 lines needs internal splitting) and `services/profilingService.js`.
+- [x] server: cleaningController split into `controllers/cleaning/*` + `services/cleaning/*` (applyCleaning decomposed into validation, replacements, outlier detection, row removal, treatments).
+- [ ] server: split `services/profilingService.js` (~790 lines) and models if large; run end-to-end test with MongoDB.
 - [ ] Verify `npx vite build` and server start after each step.
 
 ## Notes
