@@ -9,8 +9,8 @@ Read this first when resuming work. Update it with every commit.
       with styles in `client/src/styles/issue-tables.css`.
 
 ## Pending (in order)
-- [ ] client: move constants (`API_URL`, `PAGE_SIZE`, ...) to `client/src/constants/index.js`; `MetricCard` to `components/common/`.
-- [ ] client: split the ~4000-line `App.jsx` JSX into components under `client/src/components/{layout,dashboard,dataset,cleaning,pages}`.
+- [x] client: constants + MetricCard extracted.
+- [x] client: JSX split into components under `client/src/components/{layout,dashboard,dataset,cleaning,pages}` (App.jsx ~1700 lines of state/logic remain).
 - [ ] client: extract App state/logic into hooks under `client/src/hooks/` (auth, datasets, cleaning, schema columns, open data, activity tasks, api).
 - [ ] client: split `App.css` (1500+ lines) into `client/src/styles/*.css`.
 - [ ] server: split `controllers/datasetController.js` (~1480 lines) and `controllers/cleaningController.js` (~1160 lines) into services/utils; split `services/profilingService.js` (~790 lines).
