@@ -7,6 +7,7 @@ import QualityOverview from "../dashboard/QualityOverview";
 export default function DashboardGrid({
   averageScore,
   datasetPage,
+  datasets,
   datasetSortOrder,
   datasetTotal,
   datasetTotalPages,

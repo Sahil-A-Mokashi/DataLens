@@ -140,6 +140,7 @@ export default function DashboardPage({
           {/* MAIN DASHBOARD GRID */}
 
           <DashboardGrid
+            datasets={datasets}
             averageScore={averageScore}
             datasetPage={datasetPage}
             datasetSortOrder={datasetSortOrder}
