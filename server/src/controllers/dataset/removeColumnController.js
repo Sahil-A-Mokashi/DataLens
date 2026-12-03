@@ -1,4 +1,3 @@
-const Dataset = require("../../models/Dataset");
 const { createVersionSnapshot, findOwnedDataset, refreshDataset } = require("../../services/datasetService");
 
 exports.removeColumn = async (req, res) => {
