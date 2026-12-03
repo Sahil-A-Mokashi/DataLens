@@ -1,156 +1,122 @@
 # DataLens
 
-A web app that helps users determine whether a dataset can be trusted before using it for analysis.
-- Upload CSV files and automatically detect missing values, duplicates, outliers, and inconsistent formats.
-- Generate a data quality score and visual reports.
-- Track quality changes between dataset versions.
-- Recommend possible fixes and allow users to download cleaned datasets.
-MERN Stack
+**A smart data reliability assessment, monitoring and remediation platform.** DataLens helps users decide whether a dataset can be trusted before it is used for analysis: upload a CSV, see what is wrong with it, fix it with explainable treatments, and keep a version history.
 
-A Smart Data Reliability Assessment, Monitoring and Remediation Platform
+Stack: **MongoDB · Express · React (Vite) · Node.js**
 
-Making data quality measurable, explainable and continuously improvable.
+> Looking for where something lives in the code? See **[docs/CODE_MAP.md](docs/CODE_MAP.md)**.
 
-Project category: Full-stack web-based information system.
+## Features
 
-Technology: MongoDB, Express.js, React.js and Node.js.
+- **Authentication** – register / login with bcrypt-hashed passwords and JWT sessions; every dataset is private to its owner.
+- **Dataset management** – upload CSVs, search, filter by date, sort, paginate, open and delete.
+- **Automatic profiling** – column types, missing values, duplicates, statistics and IQR outlier detection.
+- **Quality score** – transparent dataset quality and ML-readiness scores, dashboard charts and distribution.
+- **Schema validation** – check any column against an expected type; mismatches flow straight into invalid-value treatment.
+- **Cleaning workflow** – missing-value, invalid-value and outlier treatments (mean / median / mode / custom / remove rows), per-row exclusions, duplicate removal.
+- **Column management** – add (including formula columns), rename, remove and restore columns.
+- **Versioning & export** – every change creates a version with metrics; download the current or any version as CSV.
+- **Open Data explorer** – search Irish public datasets from data.gov.ie.
+- **Polished UI** – dark mode, task activity dock, responsive layout.
 
-Intended users:
-- Data analysts
-- Data engineers
-- Business intelligence teams
-- Data quality administrators
-- Students and researchers working with datasets
+## Project structure
 
+```
+client/                 React + Vite single-page app
+  src/components/       UI by area (pages, layout, dashboard, dataset, cleaning, issues, common)
+  src/hooks/            State and logic (auth, datasets, cleaning, schema, open data, …)
+  src/styles/           CSS split by area (imported in order from App.jsx)
+  src/constants/        API URL, page sizes, support email
+  server.js             Static server for the production build
+server/                 Express API
+  src/routes/           URL → controller
+  src/controllers/      Request handlers (auth, dataset/*, cleaning/*, open data)
+  src/services/         Profiling and cleaning business logic
+  src/utils/            Pure helpers
+  src/models/           Mongoose models (User, Dataset, DatasetVersion)
+docs/                   Documentation (CODE_MAP.md, requirements)
+testDatasets/           Sample CSVs for manual testing
+```
 
-Problem we are solving
-Data quality issues are frequently discovered only after datasets have been used in reporting, analytics or downstream processing.
+## Getting started
 
-Existing tools can provide data profiling and validation, but users may still need to configure rules, interpret results and manage corrections across dataset versions.
+Prerequisites: Node.js 20+ and a MongoDB database (local or Atlas).
 
-DataLens aims to bring these activities into one accessible platform.
-Our main objectives
-ID	Measurable objective
-O1	Allow authenticated users to upload and manage CSV datasets.
-O2	Automatically profile columns and detect predefined data quality issues.
-O3	Generate transparent, explainable quality scores.
-O4	Allow users to preview, apply and reverse supported corrections.
-O5	Compare dataset versions and identify quality regressions[later addition].
-O6	Generate downloadable quality reports and cleaned datasets[later addition].
-O7	Deploy a secure, tested, publicly accessible MERN application.
+```bash
+# 1. API
+cd server
+npm install
+cp .env.example .env      # then fill in the values below
+npm run dev               # http://localhost:5000
 
+# 2. Web app (new terminal)
+cd client
+npm install
+npm run dev               # http://localhost:5173
+```
 
-Module	Features	Priority
-User management	Registration, login, profiles, roles	Essential
-Dataset management	Upload, preview, search, CRUD, delete	Essential
-Profiling engine	Statistics, nulls, duplicates, data types	Essential
-Quality engine	Rules, scores, issue severity, explanations	Essential
-Remediation	Preview, apply, undo, export	Essential
-Version monitoring	Comparisons, historical scores, regression alerts	Essential
-Reports	Downloadable CSV and PDF reports	Advanced
-External integration	Public dataset discovery and import	Advanced
-AI integration	Future service interface only	Reserved
+### Environment variables
 
+**server/.env**
 
-API design
-We should have proper REST endpoints with CRUD operations.
-Method	Endpoint	Purpose
-POST	/api/auth/register	Register
-POST	/api/auth/login	Login
-POST	/api/datasets	Upload dataset
-GET	/api/datasets	List datasets
-GET	/api/datasets/:id	Dataset details
-PATCH	/api/datasets/:id	Update metadata
-DELETE	/api/datasets/:id	Delete dataset
-POST	/api/datasets/:id/profile	Run profiling
-GET	/api/datasets/:id/quality	Retrieve quality score
-GET	/api/datasets/:id/issues	Retrieve issues
-POST	/api/remediation/preview	Preview corrections
-POST	/api/remediation/apply	Apply approved corrections
-POST	/api/remediation/:id/undo	Reverse correction
-GET	/api/datasets/:id/versions	List versions
-GET	/api/versions/compare	Compare versions
-GET	/api/reports/:id/download	Download report
+| Variable | Purpose |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret used to sign login tokens (use a long random value) |
+| `CLIENT_URL` | Allowed browser origin(s) for CORS, comma-separated (default `http://localhost:5173`) |
+| `PORT` | API port (default 5000) |
+| `NODE_ENV` | `development` or `production` |
 
+**client/.env** (optional)
 
+| Variable | Purpose |
+|---|---|
+| `VITE_API_URL` | API base URL (default `http://localhost:5000`) |
 
+### Scripts
 
-Security and testing 
-We should treat security as a design requirement, not something added at the end. Here i will try to include as many of security precautions as possible given the time frame.
+| Where | Command | Description |
+|---|---|---|
+| server | `npm run dev` | Start API with nodemon |
+| server | `npm start` | Start API (production) |
+| client | `npm run dev` | Vite dev server |
+| client | `npm run build` | Production build into `client/dist` |
+| client | `npm start` | Serve the production build (`client/server.js`) |
+| client | `npm run lint` | Lint with oxlint |
 
-Threat	Planned protection
-Password compromise	bcrypt or Argon2 password hashing
-Unauthorised access	Authentication and server-side role checks
-NoSQL injection	Strict schemas, input validation and sanitisation
-XSS	Output escaping and appropriate CSP
-CSRF	Appropriate cookie and request protections
-Malicious CSV upload	File type validation, size limits, safe parsing
-CSV formula injection	Safe handling of exported spreadsheet cells
-IDOR	Ownership checks on every dataset operation
-Data leakage	User-specific access controls and minimal data retention
-API abuse	Rate limiting and request limits
+## API overview
 
+All routes except register/login require `Authorization: Bearer <token>`.
 
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Create an account |
+| POST | `/api/auth/login` | Log in, receive a JWT |
+| POST | `/api/datasets/upload` | Upload and profile a CSV |
+| GET | `/api/datasets` | List datasets (paginated) |
+| GET | `/api/datasets/:id` | Dataset details |
+| DELETE | `/api/datasets/:id` | Delete a dataset |
+| GET | `/api/datasets/:id/cleaning-preview` | Detected missing / invalid / outlier issues |
+| POST | `/api/datasets/:id/validate-schema` | Validate one column against a type |
+| POST | `/api/datasets/:id/clean` | Apply cleaning strategies (creates a version) |
+| GET | `/api/datasets/:id/versions` | Version history |
+| DELETE | `/api/datasets/:id/versions/:versionId` | Delete a version |
+| GET | `/api/datasets/:id/export` | Download CSV |
+| POST | `/api/datasets/:id/columns/{add,rename,rename-all,remove,restore}` | Column management |
+| GET | `/api/open-data/search` | Search data.gov.ie |
+| GET | `/api/health` | Health check |
 
+## Deployment
 
-VS Code extensions
+- Build the client with `VITE_API_URL` pointing at the deployed API, then serve `client/dist` with `client/server.js` (or any static host).
+- Run the API with `npm start` and set `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` (the deployed web origin) and `NODE_ENV=production`.
+- Whitelist the API host in MongoDB Atlas network access.
 
-Extension	Purpose
-ESLint	JavaScript code quality
-Prettier - Code formatter	Consistent formatting
-MongoDB for VS Code	Database exploration
-GitLens	Git history and code changes
-Thunder Client	Optional API testing inside VS Code
-Tailwind CSS IntelliSense	Tailwind autocomplete
-Error Lens	Inline error visibility
+## Security notes
 
-These are development conveniences, not dependencies of the application.
+Passwords are hashed with bcrypt (12 rounds); sessions use signed 1-day JWTs; routes are protected by middleware; CORS is restricted to `CLIENT_URL`; helmet sets secure headers; uploads are limited to CSV files. See [docs/CODE_MAP.md](docs/CODE_MAP.md#3-infrastructure-and-security) for where each lives.
 
+## Documentation
 
-
-
-#Installing NodeJs
-source - https://nodejs.org/en/download
-on the official website select your device config and then paste the code given by nodejs into command prompt of your device. my code generated for v26 - windows - fnm - npm is below. 
-
-# Download and install fnm:
-winget install Schniz.fnm
-# In lieu of restarting the shell
-fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
-# Download and install Node.js:
-fnm install --use 26
-# Verify the Node.js version:
-node -v # Should print "v26.13.0".
-# Verify npm version:
-npm -v # Should print "11.20.0".
-
-
-# Also installed git
-
-
-#After all installations create the required folder structure.
-my initial planned folder structure
-
-DataLens/
-
-|---  client/ — React frontend, dashboards and UI
-
-|--- server/ — Express API, MongoDB integration and data-quality logic
-
-|---docs/ — Project evidence and technical documentation
-
-    |    requirements/ — User stories and acceptance criteria
-    |
-    |   architecture/ — System and database diagrams
-    |
-    |   research/ — References and technology decisions
-    |
-    |   testing/ — Test plans, results and defect records
-    |
-    |   ai-acknowledgements/ — Transparent record of AI assistance
-
-replicate it with this command:
-mkdir client, server, docs
-mkdir docs\requirements, docs\architecture, docs\research, docs\testing, docs\ai-acknowledgements
-
-
+- [docs/CODE_MAP.md](docs/CODE_MAP.md) – feature → file/function map
+- [docs/requirements](docs/requirements) – project requirements and assessment traceability

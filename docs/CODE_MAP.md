@@ -89,7 +89,7 @@ All cleaning UI lives in `components/cleaning/` and is assembled in `CleaningSec
 | Manual schema → invalid list | `SchemaTypeValidation.jsx` (Validate column) | `useSchemaValidation.js` → `syncInvalidTreatment` | `POST /api/datasets/:id/validate-schema` → `controllers/dataset/schemaController.js`, `utils/columnValidation.js` |
 | Strategy validation (rejects bad input) | — | — | `services/cleaning/strategyValidation.js`, `utils/cleaningStrategies.js` |
 | Drop rows ("Remove affected rows") | treatment dropdown | — | `services/cleaning/rowRemoval.js` → `collectRowsToRemove` |
-| Duplicate removal | checkbox in `ApplyCleaning.jsx` | — | `services/cleaning/treatments.js` → `removeDuplicateRows` |
+| Duplicate removal (always on) | no UI toggle; `removeDuplicates: true` is sent in `hooks/useCleaningActions.js` | — | `services/cleaning/treatments.js` → `removeDuplicateRows` |
 | **Apply cleaning** | `ApplyCleaning.jsx` | `hooks/useCleaningActions.js` → `applyCleaning` | `POST /api/datasets/:id/clean` → `controllers/cleaning/applyController.js` (orchestrates the services above, creates a new version) |
 
 ### 2.5 Column management (schema editing)
@@ -106,8 +106,8 @@ All cleaning UI lives in `components/cleaning/` and is assembled in `CleaningSec
 |---|---|---|---|---|
 | Version history | `dataset/VersionHistory.jsx`, `VersionsTable.jsx`, `VersionDetails.jsx` | `useDatasetState.js` (`versions`), `useCleaningPreview.js` | `GET /api/datasets/:id/versions` | `controllers/cleaning/versionsController.js` |
 | Snapshot on each change | — | — | — | `services/cleaning/versionService.js` → `createOriginalVersionIfMissing`, `createVersionSnapshot`; model `models/DatasetVersion.js` |
-| Delete a version | button in `VersionsTable.jsx` | `useDatasetActions.js` | `DELETE /api/datasets/:id/versions/:versionId` | `controllers/cleaning/deleteVersionController.js` |
-| Download CSV (current / a version) | `dataset/ExportActions.jsx`, `VersionsTable.jsx` | `useDatasetActions.js` → `exportDataset` | `GET /api/datasets/:id/export` | `controllers/cleaning/exportController.js` (`Papa.unparse`, `text/csv`) |
+| Delete a version | no UI yet (API only) | — | `DELETE /api/datasets/:id/versions/:versionId` | `controllers/cleaning/deleteVersionController.js` |
+| Download CSV (current / a version) | `dataset/ExportActions.jsx` (and any version download buttons wired to `exportDataset`) | `useDatasetActions.js` → `exportDataset` | `GET /api/datasets/:id/export` | `controllers/cleaning/exportController.js` (`Papa.unparse`, `text/csv`) |
 
 ### 2.7 Other pages and UI pieces
 
