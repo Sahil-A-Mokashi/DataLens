@@ -1,0 +1,19 @@
+/* Compact density overrides to shorten long pages (loaded after layout-fixes.css) */
+.schema-validation-list { gap: 10px; align-items: start; }
+.schema-validation-card { padding: 12px !important; }
+.schema-column-heading { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.schema-controls { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.schema-controls select { padding: 7px 9px; font-size: 12px; min-height: 0; }
+.schema-controls button { padding: 8px 10px; font-size: 12px; white-space: nowrap; width: auto; }
+.schema-result-stats { gap: 6px !important; margin-top: 10px; }
+.schema-result-stats > div { padding: 7px 8px !important; }
+.schema-result-stats span { font-size: 10px !important; }
+.schema-result-stats strong { font-size: 15px !important; }
+.schema-full-row-table { max-height: 220px; }
+.schema-mismatch-review { padding: 10px; }
+.column-cleaning-section, .schema-validation-section { padding: 14px 16px; margin-top: 12px; }
+.schema-validation-card:has(.schema-validation-results) { grid-column: 1 / -1; }
+.schema-column-heading { align-items: flex-start; text-align: left; }
+.schema-controls label { min-width: 0; }
+.schema-controls select { width: 100%; box-sizing: border-box; }
+.schema-validation-list { grid-auto-flow: dense; }
