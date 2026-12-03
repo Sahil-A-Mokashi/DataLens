@@ -16,8 +16,14 @@ Read this first when resuming work. Update it with every commit.
 - [x] client: App.css split into `client/src/styles/*.css` (imported in App.jsx in original cascade order).
 - [x] server: datasetController split into `controllers/dataset/*`, `services/datasetService.js`, `utils/*`, `middleware/uploadMiddleware.js`.
 - [x] server: cleaningController split into `controllers/cleaning/*` + `services/cleaning/*` (applyCleaning decomposed into validation, replacements, outlier detection, row removal, treatments).
-- [ ] server: split `services/profilingService.js` (~790 lines) and models if large; run end-to-end test with MongoDB.
+- [x] server: profilingService split into `services/profiling/*` (facade kept at `services/profilingService.js`).
 - [ ] Verify `npx vite build` and server start after each step.
+
+## Pending (remaining)
+- [ ] `server/src/services/profiling/assessment.js` (~270 lines): split per quality dimension (completeness, validity, uniqueness, consistency, ML readiness).
+- [ ] Largest remaining client files ~200 lines: `SchemaTypeValidation.jsx`, `SchemaAddForm.jsx`; `DashboardPage.jsx` (~240, long prop lists) — consider a React context to avoid prop drilling.
+- [ ] Manual end-to-end test (upload CSV, schema validation, invalid/outlier treatment, apply cleaning, export) with MongoDB running.
+- [ ] Remove unused imports in extracted files (run oxlint) and check `datasetController` split files for dead code.
 
 ## Notes
 - Commit and push after each step so progress survives session resets.
