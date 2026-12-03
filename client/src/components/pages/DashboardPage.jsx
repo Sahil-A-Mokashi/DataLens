@@ -167,7 +167,7 @@ export default function DashboardPage({
             user={user}
           />
 
-          <DashboardInsights datasets={datasets} highQualityCount={highQualityCount} navigateToSection={navigateToSection} totalIssues={totalIssues} />
+          <DashboardInsights datasets={datasets} />
 
           {/* DATASET REVIEW */}
 

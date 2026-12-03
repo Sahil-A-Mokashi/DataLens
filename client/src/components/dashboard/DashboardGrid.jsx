@@ -84,7 +84,7 @@ export default function DashboardGrid({
 
       {/* RIGHT-SIDE QUALITY OVERVIEW */}
 
-      <QualityOverview averageScore={averageScore} datasetTotal={datasetTotal} highQualityCount={highQualityCount} totalIssues={totalIssues} user={user} />
+      <QualityOverview averageScore={averageScore} datasetTotal={datasetTotal} datasets={datasets} />
     </section>
   );
 }
