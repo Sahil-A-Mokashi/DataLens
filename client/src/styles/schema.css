@@ -1,0 +1,145 @@
+/* Schema Validation */
+.schema-validation-section {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.schema-validation-section > p {
+  color: #718096;
+  font-size: 13px;
+  margin: 6px 0 20px;
+}
+
+.schema-validation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schema-validation-card {
+  padding: 18px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  background: var(--card-background, #fff);
+}
+
+.schema-column-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.schema-column-heading strong {
+  font-size: 15px;
+}
+
+.schema-column-heading span {
+  color: #718096;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.schema-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.schema-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 180px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.schema-controls select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #263247;
+  font: inherit;
+}
+
+.schema-controls button {
+  min-height: 42px;
+}
+
+.schema-validation-results {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f4;
+}
+
+.schema-result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.schema-result-stats > div {
+  padding: 13px;
+  background: #f7f9fc;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.schema-result-stats span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.schema-result-stats strong {
+  font-size: 21px;
+  color: #263247;
+}
+
+.schema-result-status {
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.schema-result-status.valid {
+  color: #167647;
+  background: #eaf8f0;
+}
+
+.schema-result-status.invalid {
+  color: #b42318;
+  background: #fff0ee;
+}
+
+@media (max-width: 600px) {
+  .schema-column-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .schema-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .schema-controls button {
+    width: 100%;
+  }
+
+  .schema-result-stats {
+    grid-template-columns: 1fr;
+  }
+}
+

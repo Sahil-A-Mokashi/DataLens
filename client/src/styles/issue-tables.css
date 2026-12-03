@@ -1,0 +1,20 @@
+/* Invalid-value & outlier row tables (imported after App.css to override legacy rules) */
+.issue-rows-table { max-height: 300px; overflow: auto; border: 1px solid #e5eaf1; border-radius: 8px; background: #fff; }
+.issue-rows-table table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+.issue-rows-table th, .issue-rows-table td { padding: 6px 12px; line-height: 1.3; vertical-align: middle; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid #edf0f4; }
+.issue-rows-table thead th { position: sticky; top: 0; z-index: 3; background: #f4f7fb; color: #647187; font-size: 10px; text-transform: uppercase; }
+.issue-rows-table .sticky-col { position: sticky; z-index: 2; }
+.issue-rows-table tbody .sticky-col { background: #fff; }
+.issue-rows-table thead .sticky-col { z-index: 4; background: #f4f7fb; }
+.issue-rows-table .sticky-col-1 { left: 0; min-width: 64px; text-align: center; }
+.issue-rows-table .sticky-col-2 { left: 64px; min-width: 56px; box-shadow: 2px 0 0 #e5eaf1; }
+.issue-rows-table .focus-col { color: #2457b8; }
+.issue-rows-table .issue-highlight-row td { background: #fff4c2; }
+.issue-rows-table .issue-highlight-row:hover td { background: #ffed9b; }
+.issue-rows-table td.problem-cell { background: #ffd9d6 !important; color: #a1261b; font-weight: 700; }
+.issue-rows-table .empty-cell { text-align: center; color: #7b8797; padding: 24px; }
+:root[data-theme="dark"] .issue-rows-table { background: #172235; border-color: #2a3a52; }
+:root[data-theme="dark"] .issue-rows-table thead th, :root[data-theme="dark"] .issue-rows-table thead .sticky-col { background: #1d2a40; color: #9aa9bf; }
+:root[data-theme="dark"] .issue-rows-table tbody td, :root[data-theme="dark"] .issue-rows-table tbody .sticky-col { background: #172235; color: #e7edf7; border-color: #2a3a52; }
+:root[data-theme="dark"] .issue-rows-table .issue-highlight-row td { background: #4a4119; }
+:root[data-theme="dark"] .issue-rows-table td.problem-cell { background: #5a2420 !important; color: #ffb4ab; }

@@ -1,0 +1,22 @@
+/* Dark theme — controlled by the top-bar appearance switch */
+:root[data-theme="dark"] { color-scheme:dark; --page-bg:#0f1725; --surface:#172235; --surface-soft:#1d2a40; --ink:#e7edf7; --muted:#9aa9bf; --line:#2a3a52; }
+:root[data-theme="dark"] body, :root[data-theme="dark"] .app-shell { background:#0f1725; color:#e7edf7; }
+:root[data-theme="dark"] .main-content { color:#e7edf7; }
+:root[data-theme="dark"] .topbar { background:rgba(15,23,37,.94); border-color:#28364b; }
+:root[data-theme="dark"] .panel, :root[data-theme="dark"] .metric-card, :root[data-theme="dark"] .schema-validation-card, :root[data-theme="dark"] .issue-detail-panel, :root[data-theme="dark"] .column-cleaning-section, :root[data-theme="dark"] .open-data-card { background:#172235; border-color:#2a3a52; color:#e7edf7; }
+:root[data-theme="dark"] h1, :root[data-theme="dark"] h2, :root[data-theme="dark"] h3, :root[data-theme="dark"] h4, :root[data-theme="dark"] .metric-value, :root[data-theme="dark"] .ring-inner strong, :root[data-theme="dark"] .dataset-name, :root[data-theme="dark"] .dataset-name strong, :root[data-theme="dark"] .settings-row strong, :root[data-theme="dark"] .help-card h2 { color:#e7edf7; }
+:root[data-theme="dark"] p, :root[data-theme="dark"] .subtitle, :root[data-theme="dark"] .metric-top, :root[data-theme="dark"] .metric-note, :root[data-theme="dark"] .panel-heading p, :root[data-theme="dark"] .breadcrumb, :root[data-theme="dark"] .settings-row span, :root[data-theme="dark"] .help-card p { color:#9aa9bf; }
+:root[data-theme="dark"] .quality-ring::before { background:#172235; }
+:root[data-theme="dark"] .table-wrap, :root[data-theme="dark"] .datasets-panel > .table-wrap, :root[data-theme="dark"] .schema-manager, :root[data-theme="dark"] .schema-mismatch-review, :root[data-theme="dark"] .dataset-filters, :root[data-theme="dark"] .suggestion-item { background:#1d2a40; border-color:#2a3a52; }
+:root[data-theme="dark"] .table-wrap thead th, :root[data-theme="dark"] .datasets-panel > .table-wrap thead th, :root[data-theme="dark"] .issue-rows-table th { background:#202f47; color:#b8c5d8; border-color:#2a3a52; }
+:root[data-theme="dark"] .table-wrap tbody td, :root[data-theme="dark"] .issue-rows-table td { color:#d4deec; border-color:#2a3a52; }
+:root[data-theme="dark"] .table-wrap tbody tr:hover { background:#1e304b; }
+:root[data-theme="dark"] .schema-add-form, :root[data-theme="dark"] .schema-column-management-row, :root[data-theme="dark"] .issue-column-button, :root[data-theme="dark"] .secondary-button, :root[data-theme="dark"] .theme-toggle, :root[data-theme="dark"] .pagination-controls button { background:#1d2a40; color:#dce6f5; border-color:#354760; }
+:root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { background:#111d2e; color:#e7edf7; border-color:#354760; }
+:root[data-theme="dark"] .issue-column-button.active { background:#20395d; border-color:#5d8ee8; }
+:root[data-theme="dark"] .issue-highlight-row { background:#51451f !important; }
+:root[data-theme="dark"] .issue-highlight-row:hover { background:#645426 !important; }
+:root[data-theme="dark"] .overview-footer, :root[data-theme="dark"] .insight-row, :root[data-theme="dark"] .settings-row { border-color:#2a3a52; }
+:root[data-theme="dark"] .activity-tray { background:rgba(23,34,53,.97); border-color:#354760; }
+:root[data-theme="dark"] .activity-tray-heading strong, :root[data-theme="dark"] .activity-task-label { color:#e7edf7; }
+:root[data-theme="dark"] .footer { border-color:#2a3a52; }
