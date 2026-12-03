@@ -2,10 +2,6 @@ import { X } from "lucide-react";
 import ExportActions from "../dataset/ExportActions";
 import DatasetHealth from "../dataset/DatasetHealth";
 import VersionHistory from "../dataset/VersionHistory";
-import SchemaValidation from "../cleaning/SchemaValidation";
-import MissingCellsOverview from "../cleaning/MissingCellsOverview";
-import MissingTreatment from "../cleaning/MissingTreatment";
-import InvalidExplorer from "../cleaning/InvalidExplorer";
 import CleaningSections from "../cleaning/CleaningSections";
 
 export default function DatasetReview({
