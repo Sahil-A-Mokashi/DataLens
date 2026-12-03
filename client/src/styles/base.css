@@ -60,6 +60,8 @@ a { color: inherit; text-decoration: none; }
   border-radius: 8px;
   font-size: 13px;
   color: #aab6c8;
+  background: transparent;
+  border: 0;
 }
 .nav-item.active { color: white; background: #263750; }
 .nav-item:hover { color: white; background: #1e2d43; }
