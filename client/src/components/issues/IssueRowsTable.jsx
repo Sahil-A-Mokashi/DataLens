@@ -27,9 +27,13 @@ export default function IssueRowsTable({
             <th className="sticky-col sticky-col-1">Exclude</th>
             <th className="sticky-col sticky-col-2">Row</th>
             {columns.map((column) => (
-              <th key={column} className={column === issueColumn ? "focus-col" : ""}>{column}</th>
+              <th key={column} className={column === issueColumn ? "focus-col" : ""}>
+                {column}
+              </th>
             ))}
-            {extras.map((extra) => <th key={extra.label}>{extra.label}</th>)}
+            {extras.map((extra) => (
+              <th key={extra.label}>{extra.label}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -45,21 +49,32 @@ export default function IssueRowsTable({
                       checked={excluded.includes(row.row)}
                       onChange={(event) => onToggle(row.row, event.target.checked)}
                     />
-                  ) : "—"}
+                  ) : (
+                    "—"
+                  )}
                 </td>
                 <td className="sticky-col sticky-col-2">{row.row}</td>
                 {columns.map((column) => (
-                  <td key={column} title={String(record[column] ?? "")}
-                    className={flagged && column === issueColumn ? "problem-cell" : ""}>
+                  <td
+                    key={column}
+                    title={String(record[column] ?? "")}
+                    className={flagged && column === issueColumn ? "problem-cell" : ""}
+                  >
                     {String(record[column] ?? "")}
                   </td>
                 ))}
-                {extras.map((extra) => <td key={extra.label}>{extra.get(row, expectedFallback)}</td>)}
+                {extras.map((extra) => (
+                  <td key={extra.label}>{extra.get(row, expectedFallback)}</td>
+                ))}
               </tr>
             );
           })}
           {!rows.length && (
-            <tr><td className="empty-cell" colSpan={columns.length + extras.length + 2}>{emptyText}</td></tr>
+            <tr>
+              <td className="empty-cell" colSpan={columns.length + extras.length + 2}>
+                {emptyText}
+              </td>
+            </tr>
           )}
         </tbody>
       </table>
