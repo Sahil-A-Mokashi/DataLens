@@ -35,6 +35,8 @@ import {
   TrendingUp
 } from "lucide-react";
 import "./App.css";
+import "./styles/issue-tables.css";
+import IssueRowsTable from "./components/issues/IssueRowsTable";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const PAGE_SIZE = 10;
@@ -3324,78 +3326,23 @@ async function validateSchema(column) {
                                 </div>
 
  
-<div className="table-wrap issue-rows-table">
-  <table>
-    <thead>
-      <tr>
-        <th>Exclude</th>
-        <th>Row</th>
-        {datasetColumns.map(column => (
-          <th key={column}>{column}</th>
-        ))}
-        <th>Detected type</th>
-        <th>Expected type</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      {pagination.rows.map((row, index) => {
-        const record = getRecordForRow(row.row);
-
-        return (
-          <tr
-            key={`${row.row}-${index}`}
-            className={row.invalid ? "issue-highlight-row" : ""}
-          >
-            <td>
-              {row.invalid ? (
-                <input
-                  type="checkbox"
-                  checked={excluded.includes(row.row)}
-                  onChange={event =>
-                    setInvalidExcludedRows(previous => ({
-                      ...previous,
-                      [item.column]: event.target.checked
-                        ? [...excluded, row.row]
-                        : excluded.filter(value => value !== row.row)
-                    }))
-                  }
-                />
-              ) : "—"}
-            </td>
-
-            <td>{row.row}</td>
-
-            {datasetColumns.map(column => (
-              <td
-                key={column}
-                className={
-                  row.invalid && column === item.column
-                    ? "problem-cell"
-                    : ""
-                }
-              >
-                {String(record[column] ?? "")}
-              </td>
-            ))}
-
-            <td>{row.detectedType || "—"}</td>
-            <td>{row.expectedType || strategy.expectedType || "—"}</td>
-          </tr>
-        );
-      })}
-
-      {!pagination.rows.length && (
-        <tr>
-          <td colSpan={datasetColumns.length + 4}>
-            No invalid values detected.
-          </td>
-        </tr>
-      )}
-    </tbody>
-  </table>
-</div>
-
+<IssueRowsTable
+                                  variant="invalid"
+                                  columns={datasetColumns}
+                                  rows={pagination.rows}
+                                  issueColumn={item.column}
+                                  excluded={excluded}
+                                  getRecord={getRecordForRow}
+                                  expectedFallback={strategy.expectedType}
+                                  onToggle={(row, checked) =>
+                                    setInvalidExcludedRows(previous => ({
+                                      ...previous,
+                                      [item.column]: checked
+                                        ? [...excluded, row]
+                                        : excluded.filter(value => value !== row)
+                                    }))
+                                  }
+                                />
 
                                 {renderPagination(
                                   "invalid",
@@ -3659,6 +3606,23 @@ async function validateSchema(column) {
 
                                 
 
+
+                                <IssueRowsTable
+                                  variant="outlier"
+                                  columns={datasetColumns}
+                                  rows={pagination.rows}
+                                  issueColumn={item.column}
+                                  excluded={excluded}
+                                  getRecord={getRecordForRow}
+                                  onToggle={(row, checked) =>
+                                    setOutlierExcludedRows(previous => ({
+                                      ...previous,
+                                      [item.column]: checked
+                                        ? [...excluded, row]
+                                        : excluded.filter(value => value !== row)
+                                    }))
+                                  }
+                                />
 
                                 {renderPagination(
                                   "outlier",
