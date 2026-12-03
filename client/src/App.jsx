@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, X } from "lucide-react";
+
 import "./App.css";
+import DashboardPage from "./components/pages/DashboardPage";
+import ActivityTray from "./components/layout/ActivityTray";
 import AuthPage from "./components/pages/AuthPage";
 import DashboardGrid from "./components/dashboard/DashboardGrid";
 import DatasetReview from "./components/dataset/DatasetReview";
@@ -318,138 +320,106 @@ function App() {
       <main className="main-content" id="dashboard">
         <Topbar darkMode={darkMode} setDarkMode={setDarkMode} user={user} />
 
-        {currentPage === "dashboard" && (
-          <>
-            {/* PAGE HEADING */}
-
-            <PageHeading handleFileUpload={handleFileUpload} uploading={uploading} />
-
-            {/* NOTIFICATIONS */}
-
-            {error && (
-              <div className="error-message">
-                <AlertCircle size={17} />
-                {error}
-              </div>
-            )}
-
-            {message && (
-              <div className="success-message">
-                <CheckCircle2 size={17} />
-                {message}
-
-                <button onClick={() => setMessage("")} aria-label="Dismiss">
-                  <X size={16} />
-                </button>
-              </div>
-            )}
-
-            {/* DASHBOARD METRICS */}
-
-            <MetricsGrid averageScore={averageScore} datasetTotal={datasetTotal} totalIssues={totalIssues} totalRows={totalRows} />
-
-            {/* MAIN DASHBOARD GRID */}
-
-            <DashboardGrid
-              averageScore={averageScore}
-              datasetPage={datasetPage}
-              datasetSortOrder={datasetSortOrder}
-              datasetTotal={datasetTotal}
-              datasetTotalPages={datasetTotalPages}
-              dateFilterField={dateFilterField}
-              dateFrom={dateFrom}
-              dateTo={dateTo}
-              deleteSelectedDataset={deleteSelectedDataset}
-              deletingDataset={deletingDataset}
-              filteredDatasets={filteredDatasets}
-              getStatus={getStatus}
-              goToDatasetPage={goToDatasetPage}
-              highQualityCount={highQualityCount}
-              loadDatasets={loadDatasets}
-              loading={loading}
-              openCleaningPreview={openCleaningPreview}
-              searchTerm={searchTerm}
-              setDatasetSortOrder={setDatasetSortOrder}
-              setDateFilterField={setDateFilterField}
-              setDateFrom={setDateFrom}
-              setDateTo={setDateTo}
-              setSearchTerm={setSearchTerm}
-              totalIssues={totalIssues}
-              user={user}
-            />
-
-            <DashboardInsights datasets={datasets} highQualityCount={highQualityCount} navigateToSection={navigateToSection} totalIssues={totalIssues} />
-
-            {/* DATASET REVIEW */}
-
-            <DatasetReview
-              addSchemaColumn={addSchemaColumn}
-              applyCleaning={applyCleaning}
-              cleaning={cleaning}
-              cleaningPanelRef={cleaningPanelRef}
-              cleaningPreview={cleaningPreview}
-              columnManagerOpen={columnManagerOpen}
-              columnStrategies={columnStrategies}
-              consistentDatasetScore={consistentDatasetScore}
-              datasetColumns={datasetColumns}
-              datasetMetrics={datasetMetrics}
-              exportDataset={exportDataset}
-              getPaginatedRows={getPaginatedRows}
-              getRecordForRow={getRecordForRow}
-              invalidExcludedRows={invalidExcludedRows}
-              invalidSectionOpen={invalidSectionOpen}
-              invalidStrategies={invalidStrategies}
-              issueViewAllRows={issueViewAllRows}
-              missingCells={missingCells}
-              missingCellsEnd={missingCellsEnd}
-              missingCellsPage={missingCellsPage}
-              missingCellsStart={missingCellsStart}
-              missingCellsTotalPages={missingCellsTotalPages}
-              missingSectionOpen={missingSectionOpen}
-              newColumn={newColumn}
-              outlierExcludedRows={outlierExcludedRows}
-              outlierSectionOpen={outlierSectionOpen}
-              outlierStrategies={outlierStrategies}
-              paginatedMissingCells={paginatedMissingCells}
-              removeSchemaColumn={removeSchemaColumn}
-              renameDrafts={renameDrafts}
-              renameSchemaColumn={renameSchemaColumn}
-              renderPagination={renderPagination}
-              restoreSchemaColumn={restoreSchemaColumn}
-              schemaLoading={schemaLoading}
-              schemaMismatchPages={schemaMismatchPages}
-              schemaResults={schemaResults}
-              schemaSectionOpen={schemaSectionOpen}
-              schemaSelections={schemaSelections}
-              selectedDataset={selectedDataset}
-              selectedIssueColumn={selectedIssueColumn}
-              selectedVersion={selectedVersion}
-              setCleaningPreview={setCleaningPreview}
-              setColumnManagerOpen={setColumnManagerOpen}
-              setColumnStrategies={setColumnStrategies}
-              setInvalidExcludedRows={setInvalidExcludedRows}
-              setInvalidSectionOpen={setInvalidSectionOpen}
-              setInvalidStrategies={setInvalidStrategies}
-              setIssueColumn={setIssueColumn}
-              setIssueViewAllRows={setIssueViewAllRows}
-              setMissingCellsPage={setMissingCellsPage}
-              setMissingSectionOpen={setMissingSectionOpen}
-              setNewColumn={setNewColumn}
-              setOutlierExcludedRows={setOutlierExcludedRows}
-              setOutlierSectionOpen={setOutlierSectionOpen}
-              setOutlierStrategies={setOutlierStrategies}
-              setRenameDrafts={setRenameDrafts}
-              setSchemaMismatchPages={setSchemaMismatchPages}
-              setSchemaResults={setSchemaResults}
-              setSchemaSectionOpen={setSchemaSectionOpen}
-              setSchemaSelections={setSchemaSelections}
-              setSelectedDataset={setSelectedDataset}
-              setSelectedVersion={setSelectedVersion}
-              validateSchema={validateSchema}
-              versions={versions}
-            />
-          </>
-        )}
+        <DashboardPage
+          addSchemaColumn={addSchemaColumn}
+          applyCleaning={applyCleaning}
+          averageScore={averageScore}
+          cleaning={cleaning}
+          cleaningPanelRef={cleaningPanelRef}
+          cleaningPreview={cleaningPreview}
+          columnManagerOpen={columnManagerOpen}
+          columnStrategies={columnStrategies}
+          consistentDatasetScore={consistentDatasetScore}
+          currentPage={currentPage}
+          datasetColumns={datasetColumns}
+          datasetMetrics={datasetMetrics}
+          datasetPage={datasetPage}
+          datasetSortOrder={datasetSortOrder}
+          datasetTotal={datasetTotal}
+          datasetTotalPages={datasetTotalPages}
+          datasets={datasets}
+          dateFilterField={dateFilterField}
+          dateFrom={dateFrom}
+          dateTo={dateTo}
+          deleteSelectedDataset={deleteSelectedDataset}
+          deletingDataset={deletingDataset}
+          error={error}
+          exportDataset={exportDataset}
+          filteredDatasets={filteredDatasets}
+          getPaginatedRows={getPaginatedRows}
+          getRecordForRow={getRecordForRow}
+          getStatus={getStatus}
+          goToDatasetPage={goToDatasetPage}
+          handleFileUpload={handleFileUpload}
+          highQualityCount={highQualityCount}
+          invalidExcludedRows={invalidExcludedRows}
+          invalidSectionOpen={invalidSectionOpen}
+          invalidStrategies={invalidStrategies}
+          issueViewAllRows={issueViewAllRows}
+          loadDatasets={loadDatasets}
+          loading={loading}
+          message={message}
+          missingCells={missingCells}
+          missingCellsEnd={missingCellsEnd}
+          missingCellsPage={missingCellsPage}
+          missingCellsStart={missingCellsStart}
+          missingCellsTotalPages={missingCellsTotalPages}
+          missingSectionOpen={missingSectionOpen}
+          navigateToSection={navigateToSection}
+          newColumn={newColumn}
+          openCleaningPreview={openCleaningPreview}
+          outlierExcludedRows={outlierExcludedRows}
+          outlierSectionOpen={outlierSectionOpen}
+          outlierStrategies={outlierStrategies}
+          paginatedMissingCells={paginatedMissingCells}
+          removeSchemaColumn={removeSchemaColumn}
+          renameDrafts={renameDrafts}
+          renameSchemaColumn={renameSchemaColumn}
+          renderPagination={renderPagination}
+          restoreSchemaColumn={restoreSchemaColumn}
+          schemaLoading={schemaLoading}
+          schemaMismatchPages={schemaMismatchPages}
+          schemaResults={schemaResults}
+          schemaSectionOpen={schemaSectionOpen}
+          schemaSelections={schemaSelections}
+          searchTerm={searchTerm}
+          selectedDataset={selectedDataset}
+          selectedIssueColumn={selectedIssueColumn}
+          selectedVersion={selectedVersion}
+          setCleaningPreview={setCleaningPreview}
+          setColumnManagerOpen={setColumnManagerOpen}
+          setColumnStrategies={setColumnStrategies}
+          setDatasetSortOrder={setDatasetSortOrder}
+          setDateFilterField={setDateFilterField}
+          setDateFrom={setDateFrom}
+          setDateTo={setDateTo}
+          setInvalidExcludedRows={setInvalidExcludedRows}
+          setInvalidSectionOpen={setInvalidSectionOpen}
+          setInvalidStrategies={setInvalidStrategies}
+          setIssueColumn={setIssueColumn}
+          setIssueViewAllRows={setIssueViewAllRows}
+          setMessage={setMessage}
+          setMissingCellsPage={setMissingCellsPage}
+          setMissingSectionOpen={setMissingSectionOpen}
+          setNewColumn={setNewColumn}
+          setOutlierExcludedRows={setOutlierExcludedRows}
+          setOutlierSectionOpen={setOutlierSectionOpen}
+          setOutlierStrategies={setOutlierStrategies}
+          setRenameDrafts={setRenameDrafts}
+          setSchemaMismatchPages={setSchemaMismatchPages}
+          setSchemaResults={setSchemaResults}
+          setSchemaSectionOpen={setSchemaSectionOpen}
+          setSchemaSelections={setSchemaSelections}
+          setSearchTerm={setSearchTerm}
+          setSelectedDataset={setSelectedDataset}
+          setSelectedVersion={setSelectedVersion}
+          totalIssues={totalIssues}
+          totalRows={totalRows}
+          uploading={uploading}
+          user={user}
+          validateSchema={validateSchema}
+          versions={versions}
+        />
 
         {/* OPEN DATA EXPLORER */}
 
@@ -480,42 +450,7 @@ function App() {
         <HelpPage currentPage={currentPage} user={user} />
 
         {/* NON-BLOCKING RECENT TASKS */}
-        {activityTasks.length > 0 && (
-          <aside className="activity-tray" aria-live="polite" aria-label="Recent task activity">
-            <div className="activity-tray-heading">
-              <strong>Recent activity</strong>
-              <span>Last {activityTasks.length} tasks</span>
-            </div>
-            <div className="activity-task-list">
-              {activityTasks.map((task) => (
-                <div className="activity-task" key={task.id}>
-                  <div className="activity-task-top">
-                    <span className="activity-task-label" title={task.label}>
-                      {task.label}
-                    </span>
-                    {task.status === "complete" ? (
-                      <span className="activity-task-done">
-                        <CheckCircle2 size={15} /> Done
-                      </span>
-                    ) : task.status === "error" ? (
-                      <span className="activity-task-error">
-                        <AlertCircle size={15} /> Failed
-                      </span>
-                    ) : (
-                      <span className="activity-task-percent">{task.progress}%</span>
-                    )}
-                  </div>
-                  {task.status === "running" && (
-                    <div className="activity-progress-track">
-                      <div style={{ width: `${task.progress}%` }} />
-                    </div>
-                  )}
-                  {task.status === "error" && task.errorLabel && <small className="activity-error-detail">{task.errorLabel}</small>}
-                </div>
-              ))}
-            </div>
-          </aside>
-        )}
+        <ActivityTray activityTasks={activityTasks} />
 
         {/* FOOTER */}
 
